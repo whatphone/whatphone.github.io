@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9759808041159779" 
+    crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MD16J6JVZ2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MD16J6JVZ2');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>DRM Widevine L1 &amp; HDR Video Playback Checker — HD Streaming &amp; Dynamic Range Test</title>
+  <meta name="description" content="Free DRM Widevine L1 & HDR Video Playback Checker. Test browser Widevine security level (L1, L2, L3), HD/4K media key & codec decoding support, and active HDR display / video dynamic range." />
+  <meta name="keywords" content="widevine l1 test, widevine checker, drm test browser, hdr test browser, video dynamic range test, hd streaming drm check, l1 vs l3 widevine, rec2020 p3 test" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://whatphone.github.io/widevine-l1-hdr-test" />
+  <meta property="og:title" content="DRM Widevine L1 &amp; HDR Video Playback Checker" />
+  <meta property="og:description" content="Check browser Widevine L1/L2/L3 media key support, HD/4K decoding capabilities, and active HDR dynamic range on your device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://whatphone.github.io/widevine-l1-hdr-test" />
+  <meta property="og:site_name" content="WhatPhone" />
+  <meta property="og:image" content="https://whatphone.github.io/images/widevine-l1-hdr-test.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DRM Widevine L1 &amp; HDR Video Playback Checker" />
+  <meta name="twitter:description" content="Verify whether Widevine L1 DRM and active HDR display playback are available in your browser." />
+  <meta name="twitter:image" content="https://whatphone.github.io/images/widevine-l1-hdr-test.webp" />
+  <meta name="theme-color" content="#fdfbf7" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/apps.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <style>
+    .drm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin-top:.85rem}
+    .drm-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:.85rem .95rem}
+    .drm-card small{display:block;font-size:.73rem;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.25rem}
+    .drm-card strong{display:block;font-size:1rem;color:var(--heading);font-family:var(--font-display)}
+    .drm-card span{display:block;font-size:.8rem;color:var(--text2);margin-top:.2rem}
+    .badge-ok{color:var(--green) !important}
+    .badge-warn{color:#d97706 !important}
+    .badge-no{color:#dc2626 !important}
+    .hdr-swatch{display:flex;align-items:center;gap:.85rem;padding:.85rem 1rem;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg2);margin-top:.85rem}
+    .hdr-bar{flex:1;height:18px;border-radius:999px;background:linear-gradient(90deg,#111827 0%,#3b82f6 35%,#f59e0b 70%,#ffffff 100%);border:1px solid var(--border2)}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "DRM Widevine L1 & HDR Video Playback Checker",
+        "url": "https://whatphone.github.io/widevine-l1-hdr-test",
+        "description": "Free DRM Widevine L1 and HDR Video Playback Checker that tests browser media key access, Widevine security levels (L1, L2, L3), HD/4K codec decoding, and active HDR display dynamic range.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript; supports Encrypted Media Extensions (EME), MediaCapabilities, and CSS media queries",
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "image": "https://whatphone.github.io/images/widevine-l1-hdr-test.webp",
+        "featureList": [
+          "Widevine L1 (HW_SECURE_ALL), L2, and L3 DRM media key robustness probing",
+          "Active HDR display and video dynamic range detection (dynamic-range: high, video-dynamic-range: high)",
+          "Wide color gamut detection (Display P3 and Rec. 2020)",
+          "HD/4K encrypted codec decoding check via MediaCapabilities",
+          "JSON diagnostic report export"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "WhatPhone",
+          "url": "https://whatphone.github.io/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Widevine L1 and why does it matter for HD streaming?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Widevine L1 is the highest security tier of Google Widevine DRM, requiring hardware-backed content decryption and protected media paths. Many streaming platforms restrict Full HD (1080p) and Ultra HD (4K) playback on devices or browsers that only support Widevine L3."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a web browser report Widevine L1?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A browser can only report Widevine L1 if its Content Decryption Module (CDM) and platform media stack expose hardware robustness levels (such as HW_SECURE_ALL) through Encrypted Media Extensions (EME) requestMediaKeySystemAccess. Many desktop and mobile browsers restrict or report L3 in standard web contexts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the tool check if HDR playback is active?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It evaluates CSS media queries including (dynamic-range: high), (video-dynamic-range: high), (color-gamut: p3), and (color-gamut: rec2020), alongside screen bit depth and pixel ratio so you can see whether the active display and OS HDR mode are engaged."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does HDR show inactive even on an HDR-capable screen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HDR requires OS-level HDR or system video enhancement to be enabled, a supported browser profile, and a display output that is not clamped to SDR or power-saving mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is any device or DRM diagnostic data sent to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All DRM key-system probes, HDR media query checks, and JSON exports run locally in your browser."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Check Widevine L1 DRM & HDR Video Playback Support",
+        "image": "https://whatphone.github.io/images/widevine-l1-hdr-test.webp",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Open the checker over HTTPS",
+            "text": "Load the page in a secure browser context so Encrypted Media Extensions (EME) and HDR media queries can run."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Run or refresh the DRM & HDR check",
+            "text": "Click Run Full Check to test Widevine L1/L2/L3 robustness levels, HD/4K codec decoding, and active HDR display status."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Inspect Widevine and HDR status cards",
+            "text": "Review whether Widevine L1 or L3 is reported and whether video-dynamic-range: high and wide color gamuts are active."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Export or copy the diagnostic report",
+            "text": "Copy or download the JSON summary to compare browsers, displays, or troubleshooting changes."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://whatphone.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://whatphone.github.io/tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "DRM Widevine L1 & HDR Video Playback Checker",
+            "item": "https://whatphone.github.io/widevine-l1-hdr-test"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header Placeholder -->
+  <header id="site-header" role="banner"></header>
+
+  <div class="app-page" id="main-content">
+    <div class="app-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tools.html">Tools</a></li>
+            <li aria-current="page">DRM Widevine L1 &amp; HDR Video Playback Checker</li>
+          </ol>
+        </nav>
+        <h1>DRM Widevine L1 &amp; HDR Video Playback Checker</h1>
+        <p>Check browser media key and display dynamic range support on your current device, and see whether high-definition streaming DRM (Widevine L1 / L3) and HDR playback capabilities are active.</p>
+        <ul class="jump" aria-label="On this page">
+          <li><a href="#tool">Checker</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#levels">DRM &amp; HDR Guide</a></li>
+          <li><a href="#matrix">Capability Matrix</a></li>
+          <li><a href="#use-cases">Use Cases</a></li>
+          <li><a href="#tips">Troubleshooting Tips</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main class="app-main" id="tool">
+      <div>
+        <!-- Panel 1: Live Widevine & HDR Diagnostic Suite -->
+        <section class="panel" aria-labelledby="p1">
+          <h2 class="panel-title" id="p1">1. Widevine DRM &amp; Active HDR Capability Check</h2>
+
+          <div class="btn-row" style="margin-top:0;margin-bottom:1rem">
+            <button type="button" class="btn-app" id="run-check-btn">Run Full Check</button>
+            <button type="button" class="btn-ghost" id="copy-report-btn">Copy JSON Report</button>
+            <button type="button" class="btn-ghost" id="dl-report-btn">Download JSON</button>
+          </div>
+
+          <div class="readout">
+            <b id="summary-drm-level">Probing…</b>
+            <span>Widevine DRM · <strong id="summary-hdr-state">Checking HDR…</strong> · <span class="verdict" id="summary-badge">Scanning</span></span>
+          </div>
+
+          <div class="drm-grid">
+            <div class="drm-card">
+              <small>Widevine Security Level</small>
+              <strong id="card-wv-level">Checking…</strong>
+              <span id="card-wv-detail">Probing com.widevine.alpha robustness</span>
+            </div>
+            <div class="drm-card">
+              <small>HD / 4K Encrypted Decode</small>
+              <strong id="card-hd-decode">Checking…</strong>
+              <span id="card-hd-detail">Testing MediaCapabilities DRM decode</span>
+            </div>
+            <div class="drm-card">
+              <small>Active Display HDR</small>
+              <strong id="card-hdr-display">Checking…</strong>
+              <span id="card-hdr-detail">Checking (dynamic-range: high)</span>
+            </div>
+            <div class="drm-card">
+              <small>Active Video HDR</small>
+              <strong id="card-hdr-video">Checking…</strong>
+              <span id="card-hdr-vdetail">Checking (video-dynamic-range: high)</span>
+            </div>
+          </div>
+
+          <div class="hdr-swatch" aria-label="Dynamic range and color gamut indicator">
+            <div class="hdr-bar" role="img" aria-label="Dynamic range gradient from dark shadow to bright highlight"></div>
+            <div style="font-size:.82rem;color:var(--text2);min-width:160px">
+              <div><strong>Gamut:</strong> <span id="card-gamut">Checking…</span></div>
+              <div><strong>Screen:</strong> <span id="card-screen">—</span></div>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:1.1rem">
+            <table>
+              <thead>
+                <tr>
+                  <th>Probe / Feature</th>
+                  <th>Status</th>
+                  <th>Technical Detail</th>
+                </tr>
+              </thead>
+              <tbody id="probe-rows">
+                <tr>
+                  <td colspan="3">Running browser DRM and HDR diagnostics…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar Component Placeholder -->
+      <aside class="app-side" id="site-sidebar" aria-label="DRM & HDR quick status and related tools">
+        <div class="panel">
+          <h2 class="panel-title">Quick Status Snapshot</h2>
+          <div class="info-row"><span>Widevine L1 (HW)</span><span id="side-l1">Checking…</span></div>
+          <div class="info-row"><span>Widevine L3 (SW)</span><span id="side-l3">Checking…</span></div>
+          <div class="info-row"><span>HDR Display</span><span id="side-hdr">Checking…</span></div>
+          <div class="info-row"><span>Color Depth</span><span id="side-depth">—</span></div>
+          <p class="note">Results reflect current browser context, OS display settings, and hardware CDM capabilities.</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">100% Client-Side</h2>
+          <p style="margin:0;color:var(--text2);font-size:.88rem;line-height:1.6">All EME media key system checks, MediaCapabilities queries, and display media checks execute locally in your browser.</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">More Free Web Tools</h2>
+          <a href="index.html" class="tool-link"><span aria-hidden="true">📱</span> What Phone Do I Have?</a>
+          <a href="fps-stress-test.html" class="tool-link"><span aria-hidden="true">⚡</span> WebGPU &amp; Mobile GPU FPS Test</a>
+          <a href="timestamp-generator.html" class="tool-link"><span aria-hidden="true">⏱️</span> Discord Timestamp Generator</a>
+          <a href="telegram-link-generator.html" class="tool-link"><span aria-hidden="true">✈️</span> Telegram Link Generator</a>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Section 1: How It Works -->
+    <section class="sx" id="how" aria-labelledby="how-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Step by Step</p>
+        <h2 id="how-h">How the Widevine L1 &amp; HDR Playback Checker Works</h2>
+        <p class="sx-lead">Inspect encrypted media key support, HD/4K decoding readiness, and active display dynamic range in four steps.</p>
+        <ol class="steps">
+          <li><strong>Probe Widevine key system access.</strong>The tool calls <span class="refcode">navigator.requestMediaKeySystemAccess('com.widevine.alpha', ...)</span> across hardware and software robustness levels to determine L1, L2, or L3 support.</li>
+          <li><strong>Evaluate HD &amp; 4K DRM media capabilities.</strong>Using <span class="refcode">navigator.mediaCapabilities.decodingInfo()</span>, it checks whether encrypted video profiles at HD and 4K resolutions can be decoded smoothly.</li>
+          <li><strong>Check active display &amp; video HDR.</strong>It tests CSS media queries including <span class="refcode">(dynamic-range: high)</span>, <span class="refcode">(video-dynamic-range: high)</span>, <span class="refcode">(color-gamut: p3)</span>, and <span class="refcode">(color-gamut: rec2020)</span>.</li>
+          <li><strong>Summarize &amp; export diagnostics.</strong>View live status badges or copy/download a JSON diagnostic snapshot for comparison.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 2: Features -->
+    <section class="sx sx-alt" id="features" aria-labelledby="features-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Features</p>
+        <h2 id="features-h">Comprehensive DRM &amp; HDR Browser Diagnostics</h2>
+        <p class="sx-lead">Designed to separate hardware DRM capability, codec readiness, and active HDR display output.</p>
+        <div class="fgrid">
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">🔐</div>
+            <h3>Widevine L1 / L2 / L3 Detection</h3>
+            <p>Tests hardware-backed <span class="refcode">HW_SECURE_ALL</span> robustness for L1 alongside L2 and software <span class="refcode">SW_SECURE_*</span> L3 tiers.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">🌈</div>
+            <h3>Active HDR Status Check</h3>
+            <p>Verifies whether <span class="refcode">dynamic-range: high</span> and <span class="refcode">video-dynamic-range: high</span> are currently active on your display.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">🎨</div>
+            <h3>Wide Color Gamut Audit</h3>
+            <p>Detects Display P3 and Rec. 2020 gamut support plus screen bit depth and device pixel ratio.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">🎬</div>
+            <h3>HD / 4K Codec Decode Probe</h3>
+            <p>Checks <span class="refcode">MediaCapabilities</span> key-system decoding support for high-resolution video streams.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">📋</div>
+            <h3>Detailed Probe Breakdown</h3>
+            <p>Displays each individual check in a clean table so you can see exactly which condition passed or was unsupported.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">📄</div>
+            <h3>JSON Report Export</h3>
+            <p>Copy or download your full diagnostic output as JSON with zero server uploads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: DRM Levels & HDR Explained -->
+    <section class="sx" id="levels" aria-labelledby="levels-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">DRM &amp; HDR Explained</p>
+        <h2 id="levels-h">Widevine Security Tiers &amp; Active HDR Playback</h2>
+        <div class="split">
+          <div class="split-text">
+            <p class="sx-lead" style="margin-bottom:1rem">High-definition streaming and HDR playback depend on both DRM security levels and display/OS signal pipeline.</p>
+            <p>Streaming services use DRM to protect premium video. Widevine L1 requires hardware-protected decryption and rendering paths, whereas Widevine L3 relies on software-based decryption that many services cap at lower resolutions. On the display side, HDR requires the screen, OS display settings, and browser pipeline to support high dynamic range together.</p>
+            <ul class="ticks">
+              <li><strong>Widevine L1:</strong> Hardware-secured media path required by many services for highest-tier HD/4K streams.</li>
+              <li><strong>Widevine L3:</strong> Software-based security tier; functional for standard streaming, often capped below 4K/HDR on select apps.</li>
+              <li><strong>HDR Active vs. Capable:</strong> A panel may support HDR hardware while currently running in SDR mode in the OS or browser.</li>
+              <li><strong>Browser Differences:</strong> Native apps, WebViews, and desktop/mobile browsers expose DRM and HDR signals differently.</li>
+            </ul>
+          </div>
+          <div class="specs-visual" aria-label="Summary of DRM tiers and dynamic range states">
+            <div class="spec-line"><span class="spec-line-key">Widevine L1</span><span class="spec-line-val" style="color:var(--green)">HW_SECURE_ALL</span></div>
+            <div class="spec-line"><span class="spec-line-key">Widevine L2</span><span class="spec-line-val">HW Crypto / SW Decode</span></div>
+            <div class="spec-line"><span class="spec-line-key">Widevine L3</span><span class="spec-line-val">SW_SECURE_* Fallback</span></div>
+            <div class="spec-line"><span class="spec-line-key">Display HDR</span><span class="spec-line-val">(dynamic-range: high)</span></div>
+            <div class="spec-line"><span class="spec-line-key">Video HDR</span><span class="spec-line-val">(video-dynamic-range: high)</span></div>
+            <div class="spec-line"><span class="spec-line-key">Wide Gamut</span><span class="spec-line-val">P3 / Rec. 2020</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Capability Matrix -->
+    <section class="sx sx-alt" id="matrix" aria-labelledby="matrix-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Comparison Matrix</p>
+        <h2 id="matrix-h">Widevine Tiers &amp; Dynamic Range Signals</h2>
+        <p class="sx-lead">Quick reference for interpreting DRM security levels and HDR display queries.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Check / Tier</th>
+                <th>Signal / Robustness</th>
+                <th>What It Indicates</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Widevine L1</strong></td>
+                <td><span class="refcode">HW_SECURE_ALL</span></td>
+                <td>Full hardware-protected decryption and rendering path</td>
+              </tr>
+              <tr>
+                <td><strong>Widevine L2</strong></td>
+                <td><span class="refcode">HW_SECURE_CRYPTO</span></td>
+                <td>Hardware cryptographic operations with software video decoding</td>
+              </tr>
+              <tr>
+                <td><strong>Widevine L3</strong></td>
+                <td><span class="refcode">SW_SECURE_CRYPTO</span> / <span class="refcode">SW_SECURE_DECODE</span></td>
+                <td>Software-based CDM security; often limits max stream resolution</td>
+              </tr>
+              <tr>
+                <td><strong>Display HDR</strong></td>
+                <td><span class="refcode">(dynamic-range: high)</span></td>
+                <td>Current display/OS output reports high dynamic range capability</td>
+              </tr>
+              <tr>
+                <td><strong>Video HDR</strong></td>
+                <td><span class="refcode">(video-dynamic-range: high)</span></td>
+                <td>Current video media path reports HDR dynamic range support</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Use Cases -->
+    <section class="sx" id="use-cases" aria-labelledby="use-cases-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Use Cases</p>
+        <h2 id="use-cases-h">When to Run a Widevine &amp; HDR Check</h2>
+        <p class="sx-lead">Helpful before troubleshooting streaming quality or testing display setups.</p>
+        <div class="ugrid">
+          <div class="ucard">
+            <h3>Streaming Quality Troubleshooting</h3>
+            <p>Check whether a device or browser exposes Widevine L1 or falls back to L3 when streams look soft.</p>
+          </div>
+          <div class="ucard">
+            <h3>Monitor &amp; Phone HDR Verification</h3>
+            <p>Confirm whether HDR and wide color gamuts (P3 / Rec. 2020) are actively engaged on your screen.</p>
+          </div>
+          <div class="ucard">
+            <h3>Device &amp; OS Setup Audits</h3>
+            <p>Verify display and DRM status after OS updates, HDMI/USB-C cable changes, or browser switches.</p>
+          </div>
+          <div class="ucard">
+            <h3>Web Player QA &amp; Debugging</h3>
+            <p>Inspect EME key-system and MediaCapabilities behavior across browsers and viewports.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Troubleshooting Tips -->
+    <section class="sx sx-alt" id="tips" aria-labelledby="tips-h">
+      <div class="sx-inner narrow">
+        <p class="sx-eyebrow">Troubleshooting Tips</p>
+        <h2 id="tips-h">Tips When Widevine L1 or HDR Appears Inactive</h2>
+        <ul class="ticks">
+          <li>Ensure the page is loaded over HTTPS and third-party site data / protected content permissions are not blocked in your browser.</li>
+          <li>On desktop or mobile displays, check OS display settings to confirm HDR is turned on and battery saver is not restricting output.</li>
+          <li>Keep in mind that certain browsers or WebViews intentionally report L3 or restrict hardware DRM even when the underlying SoC supports L1 in native apps.</li>
+          <li>After changing display or browser settings, click <strong>Run Full Check</strong> to refresh all probes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 7: FAQ -->
+    <section class="sx" id="faq" aria-labelledby="faq-h">
+      <div class="sx-inner narrow">
+        <p class="sx-eyebrow">FAQ</p>
+        <h2 id="faq-h">Frequently Asked Questions</h2>
+        <div class="faq-list" role="list">
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa0" onclick="toggleFaq(this)">
+              <span>What is Widevine L1 and why does it matter for HD streaming?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa0" role="region">
+              <p>Widevine L1 is the highest security tier of Google Widevine DRM, requiring hardware-backed decryption and protected media paths. Many streaming services restrict Full HD (1080p) and Ultra HD (4K) playback when only Widevine L3 is available.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa1" onclick="toggleFaq(this)">
+              <span>Can a web browser report Widevine L1?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa1" role="region">
+              <p>A browser can report Widevine L1 when its Content Decryption Module (CDM) and platform stack support hardware robustness levels such as <span class="refcode">HW_SECURE_ALL</span> via Encrypted Media Extensions (EME). Some browsers or environments only expose L3 or deny access.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa2" onclick="toggleFaq(this)">
+              <span>How does the tool check if HDR playback is active?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa2" role="region">
+              <p>It checks CSS media queries including <span class="refcode">(dynamic-range: high)</span>, <span class="refcode">(video-dynamic-range: high)</span>, <span class="refcode">(color-gamut: p3)</span>, and <span class="refcode">(color-gamut: rec2020)</span>, plus screen bit depth.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa3" onclick="toggleFaq(this)">
+              <span>Why does HDR show inactive even on an HDR-capable screen?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa3" role="region">
+              <p>HDR requires OS-level HDR or system display settings to be enabled and active on the current monitor or screen, rather than running in standard SDR mode.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa4" onclick="toggleFaq(this)">
+              <span>Is any device or DRM diagnostic data sent to a server?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa4" role="region">
+              <p>No. All checks and JSON exports run locally in your browser.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer Placeholder -->
+  <footer id="site-footer" role="contentinfo"></footer>
+
+  <!-- Separate JS Components -->
+  <script src="js/header.js" defer></script>
+  <script src="js/footer.js" defer></script>
+  <script src="js/sidebar.js" defer></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var $ = function (id) { return document.getElementById(id); };
+      var toastTimer = null;
+      var latestReport = null;
+
+      function toast(msg) {
+        var el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2300);
+      }
+
+      function copyText(text, label) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            toast((label || 'Copied') + ' to clipboard');
+          }).catch(function () { fallbackCopy(text, label); });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          toast((label || 'Copied') + ' to clipboard');
+        } catch (e) {
+          toast('Unable to copy automatically');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      async function probeWidevineRobustness(videoRobustness, audioRobustness) {
+        if (typeof navigator.requestMediaKeySystemAccess !== 'function') {
+          return { supported: false, detail: 'EME requestMediaKeySystemAccess unavailable' };
+        }
+        var configs = [{
+          initDataTypes: ['cenc'],
+          videoCapabilities: [{
+            contentType: 'video/mp4; codecs="avc1.42E01E"',
+            robustness: videoRobustness
+          }],
+          audioCapabilities: [{
+            contentType: 'audio/mp4; codecs="mp4a.40.2"',
+            robustness: audioRobustness
+          }]
+        }];
+        try {
+          await navigator.requestMediaKeySystemAccess('com.widevine.alpha', configs);
+          return { supported: true, detail: 'Video: ' + videoRobustness + ' / Audio: ' + audioRobustness };
+        } catch (e) {
+          return { supported: false, detail: (e && e.name) ? e.name : 'Not granted' };
+        }
+      }
+
+      async function probeMediaCapabilities(codecMime, robustness, width, height) {
+        if (!navigator.mediaCapabilities || typeof navigator.mediaCapabilities.decodingInfo !== 'function') {
+          return { supported: false, detail: 'MediaCapabilities API unavailable' };
+        }
+        try {
+          var res = await navigator.mediaCapabilities.decodingInfo({
+            type: 'media-source',
+            video: {
+              contentType: codecMime,
+              width: width,
+              height: height,
+              bitrate: width >= 3840 ? 12000000 : 4500000,
+              framerate: 30
+            },
+            keySystemConfiguration: {
+              keySystem: 'com.widevine.alpha',
+              videoRobustness: robustness,
+              audioRobustness: 'SW_SECURE_CRYPTO'
+            }
+          });
+          return {
+            supported: !!(res && res.supported),
+            smooth: !!(res && res.smooth),
+            powerEfficient: !!(res && res.powerEfficient),
+            detail: res && res.supported
+              ? ('supported=' + res.supported + ', smooth=' + res.smooth + ', powerEfficient=' + res.powerEfficient)
+              : 'Not supported for ' + robustness
+          };
+        } catch (e) {
+          return { supported: false, detail: (e && e.name) ? e.name : 'Query rejected' };
+        }
+      }
+
+      function checkHdrAndGamut() {
+        var mq = function (q) {
+          try {
+            return !!(window.matchMedia && window.matchMedia(q).matches);
+          } catch (e) {
+            return false;
+          }
+        };
+
+        var dynHigh = mq('(dynamic-range: high)');
+        var vidDynHigh = mq('(video-dynamic-range: high)');
+        var gamutP3 = mq('(color-gamut: p3)');
+        var gamutRec2020 = mq('(color-gamut: rec2020)');
+        var gamutSrgb = mq('(color-gamut: srgb)');
+
+        var gamuts = [];
+        if (gamutRec2020) gamuts.push('Rec. 2020');
+        if (gamutP3) gamuts.push('Display P3');
+        if (gamutSrgb) gamuts.push('sRGB');
+
+        var depth = (window.screen && window.screen.colorDepth) ? window.screen.colorDepth + '-bit' : 'Unknown';
+        var sw = (window.screen && window.screen.width) ? window.screen.width : window.innerWidth;
+        var sh = (window.screen && window.screen.height) ? window.screen.height : window.innerHeight;
+        var dpr = (window.devicePixelRatio || 1).toFixed(2) + 'x';
+
+        return {
+          dynHigh: dynHigh,
+          vidDynHigh: vidDynHigh,
+          gamutP3: gamutP3,
+          gamutRec2020: gamutRec2020,
+          gamutLabel: gamuts.length ? gamuts.join(', ') : 'Standard',
+          depth: depth,
+          screenSummary: sw + 'x' + sh + ' @ ' + dpr
+        };
+      }
+
+      async function runAllChecks() {
+        $('run-check-btn').disabled = true;
+        $('summary-badge').textContent = 'Scanning';
+
+        var l1 = await probeWidevineRobustness('HW_SECURE_ALL', 'HW_SECURE_CRYPTO');
+        var l2 = await probeWidevineRobustness('HW_SECURE_CRYPTO', 'HW_SECURE_CRYPTO');
+        var l3 = await probeWidevineRobustness('SW_SECURE_DECODE', 'SW_SECURE_CRYPTO');
+
+        var activeLevel = 'None / Restricted';
+        var activeClass = 'badge-no';
+        if (l1.supported) {
+          activeLevel = 'Widevine L1 (Hardware)';
+          activeClass = 'badge-ok';
+        } else if (l2.supported) {
+          activeLevel = 'Widevine L2 (Hardware Crypto)';
+          activeClass = 'badge-warn';
+        } else if (l3.supported) {
+          activeLevel = 'Widevine L3 (Software)';
+          activeClass = 'badge-warn';
+        }
+
+        var hdRob = l1.supported ? 'HW_SECURE_ALL' : 'SW_SECURE_DECODE';
+        var hd1080 = await probeMediaCapabilities('video/mp4; codecs="avc1.640028"', hdRob, 1920, 1080);
+        var uhd4k = await probeMediaCapabilities('video/mp4; codecs="hev1.1.6.L120.90"', hdRob, 3840, 2160);
+
+        var hdr = checkHdrAndGamut();
+        var hdrAnyActive = hdr.dynHigh || hdr.vidDynHigh;
+
+        $('summary-drm-level').textContent = activeLevel;
+        $('summary-hdr-state').textContent = hdrAnyActive ? 'HDR Active' : 'SDR / HDR Inactive';
+        $('summary-badge').textContent = (l1.supported && hdrAnyActive) ? 'L1 + HDR Ready' : (l1.supported || hdrAnyActive ? 'Partial Support' : 'Standard / Check');
+        $('summary-badge').className = 'verdict ' + (l1.supported && hdrAnyActive ? 'good' : (l1.supported || hdrAnyActive ? 'warn' : 'bad'));
+
+        $('card-wv-level').textContent = activeLevel;
+        $('card-wv-level').className = activeClass;
+        $('card-wv-detail').textContent = l1.supported ? l1.detail : (l3.supported ? l3.detail : l1.detail);
+
+        $('card-hd-decode').textContent = hd1080.supported ? (uhd4k.supported ? '1080p & 4K Ready' : '1080p HD Ready') : 'Limited / Unchecked';
+        $('card-hd-decode').className = hd1080.supported ? 'badge-ok' : 'badge-warn';
+        $('card-hd-detail').textContent = '1080p: ' + (hd1080.supported ? 'Yes' : 'No') + ' · 4K HEVC: ' + (uhd4k.supported ? 'Yes' : 'No');
+
+        $('card-hdr-display').textContent = hdr.dynHigh ? 'Active (High)' : 'Inactive (SDR)';
+        $('card-hdr-display').className = hdr.dynHigh ? 'badge-ok' : 'badge-warn';
+        $('card-hdr-detail').textContent = '(dynamic-range: high) = ' + (hdr.dynHigh ? 'true' : 'false');
+
+        $('card-hdr-video').textContent = hdr.vidDynHigh ? 'Active (High)' : 'Inactive (SDR)';
+        $('card-hdr-video').className = hdr.vidDynHigh ? 'badge-ok' : 'badge-warn';
+        $('card-hdr-vdetail').textContent = '(video-dynamic-range: high) = ' + (hdr.vidDynHigh ? 'true' : 'false');
+
+        $('card-gamut').textContent = hdr.gamutLabel;
+        $('card-screen').textContent = hdr.screenSummary + ' · ' + hdr.depth;
+
+        $('side-l1').textContent = l1.supported ? 'Supported' : 'Not Detected';
+        $('side-l3').textContent = l3.supported ? 'Supported' : 'Not Detected';
+        $('side-hdr').textContent = hdrAnyActive ? 'Active' : 'Inactive';
+        $('side-depth').textContent = hdr.depth;
+
+        var rows = [
+          { name: 'Widevine L1 (HW_SECURE_ALL)', ok: l1.supported, detail: l1.detail },
+          { name: 'Widevine L2 (HW_SECURE_CRYPTO)', ok: l2.supported, detail: l2.detail },
+          { name: 'Widevine L3 (SW_SECURE_DECODE)', ok: l3.supported, detail: l3.detail },
+          { name: '1080p H.264 Encrypted Decode', ok: hd1080.supported, detail: hd1080.detail },
+          { name: '2160p 4K HEVC Encrypted Decode', ok: uhd4k.supported, detail: uhd4k.detail },
+          { name: 'Display Dynamic Range (dynamic-range: high)', ok: hdr.dynHigh, detail: 'Screen color depth: ' + hdr.depth },
+          { name: 'Video Dynamic Range (video-dynamic-range: high)', ok: hdr.vidDynHigh, detail: 'Active gamuts: ' + hdr.gamutLabel },
+          { name: 'Display P3 Color Gamut', ok: hdr.gamutP3, detail: '(color-gamut: p3)' },
+          { name: 'Rec. 2020 Wide Color Gamut', ok: hdr.gamutRec2020, detail: '(color-gamut: rec2020)' }
+        ];
+
+        $('probe-rows').innerHTML = rows.map(function (r) {
+          var stText = r.ok ? 'Active / Supported' : 'Not Active';
+          var stCls = r.ok ? 'badge-ok' : 'badge-warn';
+          return '<tr>' +
+            '<td><strong>' + escHtml(r.name) + '</strong></td>' +
+            '<td><span class="' + stCls + '" style="font-weight:700">' + escHtml(stText) + '</span></td>' +
+            '<td>' + escHtml(r.detail) + '</td>' +
+          '</tr>';
+        }).join('');
+
+        latestReport = {
+          timestamp: new Date().toISOString(),
+          userAgent: navigator.userAgent,
+          widevine: {
+            summaryLevel: activeLevel,
+            l1HardwareSupported: l1.supported,
+            l2HardwareCryptoSupported: l2.supported,
+            l3SoftwareSupported: l3.supported,
+            decode1080p: hd1080,
+            decode4kHevc: uhd4k
+          },
+          hdrAndDisplay: hdr
+        };
+
+        $('run-check-btn').disabled = false;
+      }
+
+      $('run-check-btn').addEventListener('click', function () {
+        runAllChecks().then(function () {
+          toast('DRM & HDR diagnostic check updated');
+        });
+      });
+
+      $('copy-report-btn').addEventListener('click', function () {
+        if (!latestReport) {
+          toast('Run a check first');
+          return;
+        }
+        copyText(JSON.stringify(latestReport, null, 2), 'DRM & HDR JSON report');
+      });
+
+      $('dl-report-btn').addEventListener('click', function () {
+        if (!latestReport) {
+          toast('Run a check first');
+          return;
+        }
+        var blob = new Blob([JSON.stringify(latestReport, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'widevine-hdr-report.json';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        toast('Downloaded widevine-hdr-report.json');
+      });
+
+      runAllChecks();
+    })();
+
+    function toggleFaq(btn) {
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (i) {
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+  </script>
+</body>
+</html>
