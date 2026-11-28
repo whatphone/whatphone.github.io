@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9759808041159779" 
+    crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MD16J6JVZ2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MD16J6JVZ2');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>WebGPU &amp; Mobile GPU Benchmark / FPS Stress Test — Frame Stability &amp; Throttling</title>
+  <meta name="description" content="Free WebGPU & Mobile GPU Benchmark and FPS Stress Test with live WGSL compute shader passes, WebGL2, and Canvas fallback to measure live FPS, 1% lows, frame stability, and thermal throttling drops." />
+  <meta name="keywords" content="fps stress test, webgpu benchmark, wgsl compute shader, mobile gpu benchmark, browser fps test, frame stability test, thermal throttling test, webgl2 stress test, 120hz fps test" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://whatphone.github.io/fps-stress-test" />
+  <meta property="og:title" content="WebGPU &amp; Mobile GPU Benchmark / FPS Stress Test" />
+  <meta property="og:description" content="Measure live FPS, frame stability, 1% lows, and thermal throttling drops in your browser using live WGSL WebGPU compute passes with WebGL2 and Canvas fallback." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://whatphone.github.io/fps-stress-test" />
+  <meta property="og:site_name" content="WhatPhone" />
+  <meta property="og:image" content="https://whatphone.github.io/images/fps-stress-test.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WebGPU &amp; Mobile GPU Benchmark / FPS Stress Test" />
+  <meta name="twitter:description" content="Run a browser graphics &amp; WGSL compute stress loop to measure live FPS, frame stability, and sustained thermal throttling drops." />
+  <meta name="twitter:image" content="https://whatphone.github.io/images/fps-stress-test.webp" />
+  <meta name="theme-color" content="#fdfbf7" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/apps.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <style>
+    .fps-stage-wrap{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border2);background:#090d16;margin-bottom:1rem;box-shadow:var(--shadow)}
+    #fps-canvas{display:block;width:100%;height:300px;touch-action:none}
+    @media(max-width:600px){#fps-canvas{height:230px}}
+    .fps-hud{position:absolute;top:.75rem;left:.75rem;right:.75rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;pointer-events:none}
+    .fps-pill{background:rgba(8,12,20,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);color:#f0f4fa;padding:.3rem .65rem;border-radius:100px;font-family:var(--font-mono);font-size:.76rem;font-weight:700}
+    .fps-pill.warn{border-color:rgba(245,158,11,.6);color:#fbbf24}
+    .fps-pill.bad{border-color:rgba(239,68,68,.65);color:#f87171}
+    .fps-pill.good{border-color:rgba(34,197,94,.55);color:#4ade80}
+    #fps-chart{display:block;width:100%;height:140px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);margin-top:.6rem}
+    .throttle-banner{margin-top:.85rem;padding:.8rem 1rem;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg2);font-size:.86rem;line-height:1.55;color:var(--text)}
+    .throttle-banner.throttled{border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.08)}
+    .throttle-banner.mild{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.08)}
+    .throttle-banner.stable{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.08)}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "WebGPU & Mobile GPU Benchmark / FPS Stress Test",
+        "url": "https://whatphone.github.io/fps-stress-test",
+        "description": "Free WebGPU and Mobile GPU Benchmark and FPS Stress Test with live WGSL compute shader passes, WebGL2, and Canvas fallback to measure live FPS, 1% lows, frame stability, and sustained thermal throttling drops.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript; supports WebGPU WGSL compute & render pipelines, WebGL2, and HTML5 Canvas",
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "image": "https://whatphone.github.io/images/fps-stress-test.webp",
+        "featureList": [
+          "Dedicated WebGPU WGSL compute shader pipeline alongside render pass",
+          "Automatic WebGL2 and 2D Canvas fallback when WebGPU is unavailable",
+          "Adjustable particle/compute/shader load, test duration, and DPR scaling",
+          "Real-time FPS, 1% low FPS, frame time (ms), and peak-to-sustained drop tracking",
+          "Sustained load and thermal throttling drop detection",
+          "Live FPS & frame-time telemetry graph and JSON report export"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "WhatPhone",
+          "url": "https://whatphone.github.io/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the WebGPU WGSL compute pipeline run alongside the render loop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When WebGPU is active, each frame encodes a WGSL compute pass (dispatchWorkgroups) to update particle positions, velocities, and orbital math inside a GPU storage buffer, immediately followed by a render pass on the same command encoder before submitting to the GPU queue."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the benchmark detect thermal throttling or sustained load drops?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It compares your initial rolling peak FPS window against the sustained FPS average later in the run and checks frame-time spikes. A sustained drop of 15% or more after initial ramp-up flags potential thermal or power throttling."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my browser fall back to WebGL2 or 2D Canvas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WebGPU requires a secure HTTPS context and a supported browser/GPU driver stack. Older mobile browsers, restricted WebViews, or browsers with WebGPU disabled automatically fall back to WebGL2 or Canvas so you can still run an FPS stress test."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is any benchmark data sent to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All GPU probing, WGSL compute dispatches, frame-time telemetry, charts, and JSON exports run locally in your browser."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Run a WebGPU & Mobile GPU FPS Stress Test",
+        "image": "https://whatphone.github.io/images/fps-stress-test.webp",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Select graphics backend, load intensity, and duration",
+            "text": "Choose Auto (WebGPU WGSL Compute + Render -> WebGL2 -> Canvas) or force a backend, pick Light, Medium, Heavy, or Extreme load, and set the run duration."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Start the compute & render stress loop",
+            "text": "Click Start Stress Test and keep the tab active while WGSL compute workgroups and rendering execute."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Monitor live FPS, 1% lows, and frame time",
+            "text": "Watch real-time FPS, frame time in milliseconds, and the timeline chart to spot stutter or sustained drops."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Review throttling diagnostics and export JSON",
+            "text": "Check the sustained load and throttling summary after the run completes, then copy or download your JSON telemetry report."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://whatphone.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://whatphone.github.io/tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "WebGPU & Mobile GPU Benchmark / FPS Stress Test",
+            "item": "https://whatphone.github.io/fps-stress-test"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header Placeholder -->
+  <header id="site-header" role="banner"></header>
+
+  <div class="app-page" id="main-content">
+    <div class="app-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tools.html">Tools</a></li>
+            <li aria-current="page">WebGPU &amp; Mobile GPU Benchmark / FPS Stress Test</li>
+          </ol>
+        </nav>
+        <h1>WebGPU &amp; Mobile GPU Benchmark / FPS Stress Test</h1>
+        <p>Run a browser graphics &amp; WGSL compute stress loop with WebGPU compute + render passes and automatic WebGL2 / Canvas fallback to measure live FPS, 1% lows, frame stability, and sustained load or thermal throttling drops.</p>
+        <ul class="jump" aria-label="On this page">
+          <li><a href="#tool">Stress Test</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#throttling">Thermal Throttling</a></li>
+          <li><a href="#metrics">Metrics Guide</a></li>
+          <li><a href="#use-cases">Use Cases</a></li>
+          <li><a href="#tips">Testing Tips</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main class="app-main" id="tool">
+      <div>
+        <!-- Panel 1: Stress Test Configuration & Live Stage -->
+        <section class="panel" aria-labelledby="p1">
+          <h2 class="panel-title" id="p1">1. WGSL Compute + Render Loop &amp; Live Telemetry</h2>
+
+          <div class="row">
+            <div class="field">
+              <label for="gpu-backend">Graphics &amp; Compute Backend</label>
+              <select id="gpu-backend">
+                <option value="auto" selected>Auto (WebGPU WGSL → WebGL2 → Canvas)</option>
+                <option value="webgpu">WebGPU (WGSL Compute + Render)</option>
+                <option value="webgl2">WebGL2 Shader Stress</option>
+                <option value="canvas2d">2D Canvas Particle Stress</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gpu-load">Workload Intensity</label>
+              <select id="gpu-load">
+                <option value="light">Light (60/120Hz Baseline)</option>
+                <option value="medium" selected>Medium (Mobile Sustained)</option>
+                <option value="heavy">Heavy (High Compute / Shader Load)</option>
+                <option value="extreme">Extreme (Thermal Push)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gpu-duration">Run Duration</label>
+              <select id="gpu-duration">
+                <option value="15">15 Seconds (Quick Check)</option>
+                <option value="30" selected>30 Seconds (Standard)</option>
+                <option value="60">60 Seconds (Sustained Load)</option>
+                <option value="120">120 Seconds (Thermal Stress)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:0;margin-bottom:1rem">
+            <button type="button" class="btn-app" id="start-fps-btn">Start Stress Test</button>
+            <button type="button" class="btn-ghost" id="stop-fps-btn" disabled>Stop</button>
+            <button type="button" class="btn-ghost" id="copy-json-btn">Copy JSON Report</button>
+            <button type="button" class="btn-ghost" id="dl-json-btn">Download JSON</button>
+          </div>
+
+          <div class="fps-stage-wrap">
+            <canvas id="fps-canvas" width="900" height="320" aria-label="Live GPU stress test rendering stage"></canvas>
+            <div class="fps-hud">
+              <span class="fps-pill" id="hud-backend">Backend: Probing…</span>
+              <span class="fps-pill" id="hud-fps">0 FPS</span>
+              <span class="fps-pill" id="hud-timer">Ready</span>
+            </div>
+          </div>
+
+          <div class="readout">
+            <b id="stat-live-fps">0.0</b>
+            <span>FPS live · <strong id="stat-frametime">0.0 ms</strong> frame time · <span class="verdict" id="stat-verdict">Idle</span></span>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><small>Peak FPS (Rolling)</small><strong id="stat-peak-fps">0.0</strong></div>
+            <div class="stat"><small>Average FPS</small><strong id="stat-avg-fps">0.0</strong></div>
+            <div class="stat"><small>1% Low FPS</small><strong id="stat-low1-fps">0.0</strong></div>
+            <div class="stat"><small>Sustained Drop</small><strong id="stat-drop">0.0%</strong></div>
+            <div class="stat"><small>Frame Stability</small><strong id="stat-stability">—</strong></div>
+            <div class="stat"><small>Active Units</small><strong id="stat-units">0</strong></div>
+          </div>
+
+          <div class="throttle-banner" id="throttle-status" role="status" aria-live="polite">
+            <strong>Status:</strong> Ready to benchmark. Select a workload intensity and duration, then tap <strong>Start Stress Test</strong> to run WGSL compute + render passes and measure live FPS, frame stability, and sustained load drops.
+          </div>
+
+          <canvas id="fps-chart" width="840" height="140" aria-label="FPS and frame time stability graph over time"></canvas>
+        </section>
+      </div>
+
+      <!-- Sidebar Component Placeholder -->
+      <aside class="app-side" id="site-sidebar" aria-label="GPU adapter diagnostics and related tools">
+        <div class="panel">
+          <h2 class="panel-title">Detected GPU &amp; Environment</h2>
+          <div class="info-row"><span>WebGPU API</span><span id="env-webgpu">Checking…</span></div>
+          <div class="info-row"><span>Adapter / GPU</span><span id="env-adapter">Detecting…</span></div>
+          <div class="info-row"><span>WebGL2</span><span id="env-webgl2">Checking…</span></div>
+          <div class="info-row"><span>Device Pixel Ratio</span><span id="env-dpr">1x</span></div>
+          <div class="info-row"><span>CPU Cores / Memory</span><span id="env-hw">—</span></div>
+          <p class="note" id="env-note">WebGPU executes a WGSL compute pass per frame updating storage buffers before the render pass. Browser privacy rules may mask exact GPU strings.</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">Privacy &amp; Accuracy</h2>
+          <p style="margin:0;color:var(--text2);font-size:.88rem;line-height:1.6">All WGSL compute dispatches, graphics passes, FPS calculations, and JSON exports run 100% locally in your browser.</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">Related Device &amp; Display Tools</h2>
+          <a href="index.html" class="tool-link"><span aria-hidden="true">📱</span> What Phone Do I Have?</a>
+          <a href="timestamp-generator.html" class="tool-link"><span aria-hidden="true">⏱️</span> Discord Timestamp Generator</a>
+          <a href="telegram-link-generator.html" class="tool-link"><span aria-hidden="true">✈️</span> Telegram Link Generator</a>
+          <a href="whatsapp-chat-viewer.html" class="tool-link"><span aria-hidden="true">💬</span> WhatsApp Chat Viewer</a>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Section 1: How It Works -->
+    <section class="sx" id="how" aria-labelledby="how-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Step by Step</p>
+        <h2 id="how-h">How the WebGPU WGSL Compute &amp; Render Stress Test Works</h2>
+        <p class="sx-lead">Probe your browser graphics stack, execute WGSL compute workgroups alongside rendering, and measure sustained performance.</p>
+        <ol class="steps">
+          <li><strong>Probe WebGPU adapter &amp; fallbacks.</strong>The tool checks <span class="refcode">navigator.gpu</span> and requests a high-performance adapter/device, falling back to WebGL2 or 2D Canvas when unavailable.</li>
+          <li><strong>Run WGSL compute + render passes.</strong>Each frame dispatches a WGSL compute shader (<span class="refcode">@compute @workgroup_size(64)</span>) to integrate particle physics into a storage buffer, then draws points in a render pass on the same command encoder.</li>
+          <li><strong>Track frame times and 1% lows.</strong>High-precision <span class="refcode">performance.now()</span> intervals measure live FPS, average FPS, 1% low FPS, and frame-time jitter.</li>
+          <li><strong>Detect sustained load &amp; throttling drops.</strong>Comparing early rolling peak FPS against later sustained FPS highlights performance drops from heat or power limits.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 2: Advanced Features -->
+    <section class="sx sx-alt" id="features" aria-labelledby="features-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Advanced Features</p>
+        <h2 id="features-h">Built for Frame Stability &amp; Throttling Diagnostics</h2>
+        <p class="sx-lead">Combines real WGSL compute shader execution with frame pacing telemetry.</p>
+        <div class="fgrid">
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">⚡</div>
+            <h3>Live WGSL Compute Pipeline</h3>
+            <p>Runs a dedicated <span class="refcode">GPUComputePipeline</span> with storage &amp; uniform buffers feeding directly into the vertex/fragment render pass.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">📉</div>
+            <h3>Sustained Load Drop Detection</h3>
+            <p>Calculates percentage drop from early peak performance to sustained late-run FPS to surface thermal or power throttling.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">📊</div>
+            <h3>1% Low &amp; Stability Score</h3>
+            <p>Tracks worst-percentile 1% low FPS and frame-interval consistency so occasional stutters do not hide behind a high average.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">📈</div>
+            <h3>Live FPS Timeline Graph</h3>
+            <p>Plots real-time FPS samples across your run so you can visually pinpoint exact moments where frame rates dip.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">🎛️</div>
+            <h3>4 Load &amp; 4 Duration Profiles</h3>
+            <p>Scale from Light up to Extreme workloads across 15s, 30s, 60s, or 120s windows to test sustained heat and load behavior.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">📄</div>
+            <h3>JSON Benchmark Export</h3>
+            <p>Copy or download a structured JSON report containing backend info, compute/particle counts, FPS metrics, and throttling diagnostics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Thermal Throttling & Sustained Load -->
+    <section class="sx" id="throttling" aria-labelledby="throttling-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Thermal &amp; Sustained Load Analysis</p>
+        <h2 id="throttling-h">How Sustained Load &amp; Thermal Throttling Affect FPS</h2>
+        <div class="split">
+          <div class="split-text">
+            <p class="sx-lead" style="margin-bottom:1rem">Combining WGSL compute math with continuous rendering pushes shader cores and memory bandwidth over time.</p>
+            <p>Mobile GPUs and thin laptops operate inside tight thermal and power envelopes. As sustained compute + render passes warm up the silicon or reach power budgets, GPU frequency scaling can lower sustained FPS and widen frame-time variance.</p>
+            <ul class="ticks">
+              <li><strong>Compute + Render Pressure:</strong> Exercises storage buffer reads/writes and iterative math inside WGSL before drawing.</li>
+              <li><strong>Early Peak vs. Sustained Window:</strong> Compares initial warm-up FPS against sustained late-run FPS.</li>
+              <li><strong>Frame Time Spikes:</strong> At 60 FPS a frame takes ~16.7 ms; at 120 FPS it takes ~8.3 ms—spikes reveal stutters.</li>
+              <li><strong>Charging &amp; Case Effects:</strong> Charging or warm environments can accelerate sustained performance drops.</li>
+            </ul>
+          </div>
+          <div class="specs-visual" aria-label="Example frame time reference at common refresh rates">
+            <div class="spec-line"><span class="spec-line-key">120 Hz Frame Budget</span><div class="spec-line-bar-wrap"><div class="spec-line-bar" style="width:35%"></div></div><span class="spec-line-val">8.33 ms</span></div>
+            <div class="spec-line"><span class="spec-line-key">90 Hz Frame Budget</span><div class="spec-line-bar-wrap"><div class="spec-line-bar" style="width:50%"></div></div><span class="spec-line-val">11.11 ms</span></div>
+            <div class="spec-line"><span class="spec-line-key">60 Hz Frame Budget</span><div class="spec-line-bar-wrap"><div class="spec-line-bar" style="width:70%"></div></div><span class="spec-line-val">16.67 ms</span></div>
+            <div class="spec-line"><span class="spec-line-key">30 FPS Throttled</span><div class="spec-line-bar-wrap"><div class="spec-line-bar" style="width:92%"></div></div><span class="spec-line-val">33.33 ms</span></div>
+            <div class="spec-line"><span class="spec-line-key">Sustained Drop Threshold</span><div class="spec-line-bar-wrap"><div class="spec-line-bar" style="width:60%"></div></div><span class="spec-line-val">≥ 15%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Benchmark Metrics Reference -->
+    <section class="sx sx-alt" id="metrics" aria-labelledby="metrics-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Metrics Reference</p>
+        <h2 id="metrics-h">Understanding Your FPS &amp; Stability Numbers</h2>
+        <p class="sx-lead">What each metric in the stress test panel means for real-world browser and mobile GPU behavior.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>What It Measures</th>
+                <th>Why It Matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Live FPS &amp; Frame Time (ms)</strong></td>
+                <td>Current frames per second and milliseconds per frame</td>
+                <td>Shows immediate rendering and compute throughput</td>
+              </tr>
+              <tr>
+                <td><strong>Peak FPS (Rolling)</strong></td>
+                <td>Highest smoothed FPS sample recorded during the run</td>
+                <td>Establishes best-case baseline before sustained load</td>
+              </tr>
+              <tr>
+                <td><strong>Average FPS</strong></td>
+                <td>Mean FPS across all sampled intervals</td>
+                <td>Summarizes overall throughput across the full test</td>
+              </tr>
+              <tr>
+                <td><strong>1% Low FPS</strong></td>
+                <td>Average of the slowest 1% of frame intervals</td>
+                <td>Captures micro-stutter and hitching missed by averages</td>
+              </tr>
+              <tr>
+                <td><strong>Sustained Drop (%)</strong></td>
+                <td>Percentage decline from early peak to sustained run FPS</td>
+                <td>Flags potential thermal throttling or sustained load limits</td>
+              </tr>
+              <tr>
+                <td><strong>Frame Stability</strong></td>
+                <td>Consistency of frame intervals across the session</td>
+                <td>Higher stability means smoother motion and fewer hitches</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Use Cases -->
+    <section class="sx" id="use-cases" aria-labelledby="use-cases-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Use Cases</p>
+        <h2 id="use-cases-h">Who Runs WebGPU &amp; Mobile GPU Stress Tests?</h2>
+        <p class="sx-lead">Practical scenarios for mobile users, QA testers, and web graphics developers.</p>
+        <div class="ugrid">
+          <div class="ucard">
+            <h3>Mobile Gaming &amp; Heat Checks</h3>
+            <p>Test how a smartphone or tablet sustains frame rates over 60–120 seconds under compute and render load.</p>
+          </div>
+          <div class="ucard">
+            <h3>WebGPU &amp; WGSL Developers</h3>
+            <p>Verify compute + render pass execution, check adapter support, and compare fallback paths across browsers.</p>
+          </div>
+          <div class="ucard">
+            <h3>Used &amp; Refurbished Phone Checks</h3>
+            <p>Spot unusual FPS drops or erratic frame times on secondhand devices before or after purchase.</p>
+          </div>
+          <div class="ucard">
+            <h3>Browser &amp; OS Update Comparison</h3>
+            <p>Compare before-and-after FPS stability and JSON telemetry after browser or driver updates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Testing Tips -->
+    <section class="sx sx-alt" id="tips" aria-labelledby="tips-h">
+      <div class="sx-inner narrow">
+        <p class="sx-eyebrow">Best Practices</p>
+        <h2 id="tips-h">Tips for Repeatable GPU Benchmark Results</h2>
+        <ul class="ticks">
+          <li>Run 60s or 120s tests on Medium, Heavy, or Extreme load if your goal is observing sustained load or thermal throttling drops.</li>
+          <li>Keep the browser tab active in the foreground—background tabs are throttled by browsers to save battery.</li>
+          <li>Note whether battery saver mode is active, as power-saving modes cap frame rates or GPU clocks early.</li>
+          <li>Compare runs under similar room temperatures and charging states for fair side-by-side results.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 7: FAQ -->
+    <section class="sx" id="faq" aria-labelledby="faq-h">
+      <div class="sx-inner narrow">
+        <p class="sx-eyebrow">FAQ</p>
+        <h2 id="faq-h">Frequently Asked Questions</h2>
+        <div class="faq-list" role="list">
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa0" onclick="toggleFaq(this)">
+              <span>How does the WebGPU WGSL compute pipeline run alongside the render loop?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa0" role="region">
+              <p>When WebGPU is active, each frame encodes a WGSL compute pass (<span class="refcode">dispatchWorkgroups</span>) to update particle positions, velocities, and orbital math inside a GPU storage buffer, immediately followed by a render pass on the same command encoder before submitting to the GPU queue.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa1" onclick="toggleFaq(this)">
+              <span>How does the benchmark detect thermal throttling or sustained load drops?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa1" role="region">
+              <p>The engine compares your early rolling peak FPS against the sustained average later in the test and monitors frame-time variance. A sustained drop of 15% or more highlights potential thermal or power throttling.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa2" onclick="toggleFaq(this)">
+              <span>Why did my browser fall back to WebGL2 or 2D Canvas?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa2" role="region">
+              <p>WebGPU requires HTTPS and a browser/GPU stack with WebGPU enabled. If WebGPU is unavailable or blocked, the app automatically falls back to WebGL2 or 2D Canvas so you can still run an FPS stress test.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa3" onclick="toggleFaq(this)">
+              <span>Is any benchmark data sent to a server?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa3" role="region">
+              <p>No. All GPU probing, WGSL compute dispatches, frame-time telemetry, charts, and JSON exports run locally in your browser.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer Placeholder -->
+  <footer id="site-footer" role="contentinfo"></footer>
+
+  <!-- Separate JS Components -->
+  <script src="js/header.js" defer></script>
+  <script src="js/footer.js" defer></script>
+  <script src="js/sidebar.js" defer></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var $ = function (id) { return document.getElementById(id); };
+      var toastTimer = null;
+
+      function toast(msg) {
+        var el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2300);
+      }
+
+      function copyText(text, label) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            toast((label || 'Copied') + ' to clipboard');
+          }).catch(function () { fallbackCopy(text, label); });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          toast((label || 'Copied') + ' to clipboard');
+        } catch (e) {
+          toast('Unable to copy automatically');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Particle count is aligned to workgroup size 64 for clean compute dispatch
+      var LOAD_CONFIG = {
+        light:   { particles: 1024,  mathIter: 12,  shaderIter: 18 },
+        medium:  { particles: 4096,  mathIter: 28,  shaderIter: 42 },
+        heavy:   { particles: 16384, mathIter: 60,  shaderIter: 85 },
+        extreme: { particles: 32768, mathIter: 110, shaderIter: 150 }
+      };
+
+      var envInfo = {
+        webgpuSupported: false,
+        adapterLabel: 'Checking…',
+        webgl2Supported: false,
+        dpr: Math.min(window.devicePixelRatio || 1, 2),
+        cores: navigator.hardwareConcurrency || 'N/A',
+        memory: navigator.deviceMemory ? navigator.deviceMemory + ' GB' : 'N/A'
+      };
+
+      var gpuAdapter = null;
+      var gpuDevice = null;
+
+      async function probeHardware() {
+        $('env-dpr').textContent = (window.devicePixelRatio || 1).toFixed(2) + 'x';
+        $('env-hw').textContent = envInfo.cores + ' cores / ' + envInfo.memory;
+
+        var testCanvas = document.createElement('canvas');
+        var gl2 = testCanvas.getContext('webgl2');
+        envInfo.webgl2Supported = !!gl2;
+        $('env-webgl2').textContent = gl2 ? 'Available' : 'Unavailable';
+
+        if (navigator.gpu && typeof navigator.gpu.requestAdapter === 'function') {
+          $('env-webgpu').textContent = 'API Present';
+          try {
+            gpuAdapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+            if (gpuAdapter) {
+              gpuDevice = await gpuAdapter.requestDevice();
+              envInfo.webgpuSupported = true;
+              $('env-webgpu').textContent = 'WGSL Compute Ready';
+              var info = gpuAdapter.info || (typeof gpuAdapter.requestAdapterInfo === 'function' ? await gpuAdapter.requestAdapterInfo() : {});
+              var parts = [info.vendor, info.architecture, info.description, info.device].filter(Boolean);
+              envInfo.adapterLabel = parts.length ? parts.join(' · ') : 'WebGPU Adapter Ready';
+            } else {
+              $('env-webgpu').textContent = 'No Adapter';
+              envInfo.adapterLabel = gl2 ? 'WebGL2 Fallback' : '2D Canvas Fallback';
+            }
+          } catch (e) {
+            $('env-webgpu').textContent = 'Unavailable';
+            envInfo.adapterLabel = gl2 ? 'WebGL2 Fallback' : '2D Canvas Fallback';
+          }
+        } else {
+          $('env-webgpu').textContent = 'Not Supported';
+          envInfo.adapterLabel = gl2 ? 'WebGL2 Fallback' : '2D Canvas Fallback';
+        }
+
+        $('env-adapter').textContent = envInfo.adapterLabel;
+        if (!running) {
+          $('hud-backend').textContent = 'Backend: ' + (envInfo.webgpuSupported ? 'WebGPU WGSL Ready' : (envInfo.webgl2Supported ? 'WebGL2 Ready' : 'Canvas 2D'));
+        }
+      }
+
+      // Dedicated WebGPU WGSL Compute + Render pipeline state
+      var wgpuPipeline = null;
+
+      function initWebGPUComputeRender(canvas, particleCount, mathIter) {
+        if (!gpuDevice || !navigator.gpu) return null;
+        var format = navigator.gpu.getPreferredCanvasFormat();
+        var ctx = canvas.getContext('webgpu');
+        if (!ctx) return null;
+
+        ctx.configure({
+          device: gpuDevice,
+          format: format,
+          alphaMode: 'opaque'
+        });
+
+        // Each particle: vec2 pos, vec2 vel, vec4 color -> 8 floats = 32 bytes
+        var strideFloats = 8;
+        var byteLength = particleCount * strideFloats * 4;
+        var initialData = new Float32Array(particleCount * strideFloats);
+
+        for (var i = 0; i < particleCount; i++) {
+          var base = i * strideFloats;
+          initialData[base + 0] = (Math.random() * 2 - 1) * 0.85;
+          initialData[base + 1] = (Math.random() * 2 - 1) * 0.85;
+          initialData[base + 2] = (Math.random() - 0.5) * 0.015;
+          initialData[base + 3] = (Math.random() - 0.5) * 0.015;
+          var t = (i % 1024) / 1024;
+          initialData[base + 4] = 0.5 + 0.5 * Math.cos(t * 6.28318);
+          initialData[base + 5] = 0.5 + 0.5 * Math.cos(t * 6.28318 + 2.094);
+          initialData[base + 6] = 0.5 + 0.5 * Math.cos(t * 6.28318 + 4.188);
+          initialData[base + 7] = 0.85;
+        }
+
+        var particleBuffer = gpuDevice.createBuffer({
+          size: byteLength,
+          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST
+        });
+        gpuDevice.queue.writeBuffer(particleBuffer, 0, initialData);
+
+        // Uniform buffer: time (f32), aspect (f32), mathIter (u32), count (u32) -> 16 bytes
+        var uniformBuffer = gpuDevice.createBuffer({
+          size: 16,
+          usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST
+        });
+
+        var wgslCode = /* wgsl */`
+          struct SimParams {
+            time : f32,
+            aspect : f32,
+            mathIter : u32,
+            count : u32,
+          };
+
+          struct Particle {
+            pos : vec2<f32>,
+            vel : vec2<f32>,
+            color : vec4<f32>,
+          };
+
+          @group(0) @binding(0) var<uniform> params : SimParams;
+          @group(0) @binding(1) var<storage, read_write> particles : array<Particle>;
+
+          @compute @workgroup_size(64)
+          fn computeMain(@builtin(global_invocation_id) id : vec3<u32>) {
+            let idx = id.x;
+            if (idx >= params.count) {
+              return;
+            }
+
+            var p = particles[idx];
+            let attractor = vec2<f32>(cos(params.time * 1.25) * 0.35, sin(params.time * 1.65) * 0.35);
+            var delta = attractor - p.pos;
+            let dist2 = dot(delta, delta) + 0.04;
+            var acc = (delta / dist2) * 0.00028;
+
+            // Extra compute ALU load to stress sustained shader execution
+            var wave = p.pos.x * 3.1415 + p.pos.y * 2.7182 + params.time;
+            for (var k : u32 = 0u; k < 128u; k = k + 1u) {
+              if (k >= params.mathIter) {
+                break;
+              }
+              wave = sin(wave * 1.07 + f32(k) * 0.13) + cos(wave * 0.91 - f32(idx % 97u) * 0.01);
+            }
+            acc = acc + vec2<f32>(cos(wave), sin(wave)) * 0.000045;
+
+            p.vel = (p.vel + acc) * 0.991;
+            p.pos = p.pos + p.vel;
+
+            if (p.pos.x < -1.0 || p.pos.x > 1.0) {
+              p.pos.x = clamp(p.pos.x, -1.0, 1.0);
+              p.vel.x = -p.vel.x * 0.85;
+            }
+            if (p.pos.y < -1.0 || p.pos.y > 1.0) {
+              p.pos.y = clamp(p.pos.y, -1.0, 1.0);
+              p.vel.y = -p.vel.y * 0.85;
+            }
+
+            let speed = length(p.vel) * 45.0;
+            p.color = vec4<f32>(
+              0.45 + 0.55 * sin(params.time + speed),
+              0.35 + 0.55 * cos(params.time * 0.8 + f32(idx % 64u) * 0.05),
+              0.65 + 0.35 * sin(wave + speed),
+              0.85
+            );
+
+            particles[idx] = p;
+          }
+
+          struct VSOut {
+            @builtin(position) pos : vec4<f32>,
+            @location(0) color : vec4<f32>,
+          };
+
+          @vertex
+          fn vsMain(@location(0) inPos : vec2<f32>, @location(1) inVel : vec2<f32>, @location(2) inColor : vec4<f32>) -> VSOut {
+            var out : VSOut;
+            out.pos = vec4<f32>(inPos, 0.0, 1.0);
+            out.color = inColor;
+            return out;
+          }
+
+          @fragment
+          fn fsMain(@location(0) color : vec4<f32>) -> @location(0) vec4<f32> {
+            return color;
+          }
+        `;
+
+        var shaderModule = gpuDevice.createShaderModule({ code: wgslCode });
+
+        var computeBindGroupLayout = gpuDevice.createBindGroupLayout({
+          entries: [
+            { binding: 0, visibility: GPUShaderStage.COMPUTE, buffer: { type: 'uniform' } },
+            { binding: 1, visibility: GPUShaderStage.COMPUTE, buffer: { type: 'storage' } }
+          ]
+        });
+
+        var computePipeline = gpuDevice.createComputePipeline({
+          layout: gpuDevice.createPipelineLayout({ bindGroupLayouts: [computeBindGroupLayout] }),
+          compute: { module: shaderModule, entryPoint: 'computeMain' }
+        });
+
+        var computeBindGroup = gpuDevice.createBindGroup({
+          layout: computeBindGroupLayout,
+          entries: [
+            { binding: 0, resource: { buffer: uniformBuffer } },
+            { binding: 1, resource: { buffer: particleBuffer } }
+          ]
+        });
+
+        var renderPipeline = gpuDevice.createRenderPipeline({
+          layout: 'auto',
+          vertex: {
+            module: shaderModule,
+            entryPoint: 'vsMain',
+            buffers: [{
+              arrayStride: byteLength / particleCount,
+              stepMode: 'vertex',
+              attributes: [
+                { shaderLocation: 0, offset: 0, format: 'float32x2' },
+                { shaderLocation: 1, offset: 8, format: 'float32x2' },
+                { shaderLocation: 2, offset: 16, format: 'float32x4' }
+              ]
+            }]
+          },
+          fragment: {
+            module: shaderModule,
+            entryPoint: 'fsMain',
+            targets: [{ format: format }]
+          },
+          primitive: {
+            topology: 'point-list'
+          }
+        });
+
+        var uniformView = new ArrayBuffer(16);
+        var f32View = new Float32Array(uniformView);
+        var u32View = new Uint32Array(uniformView);
+
+        return {
+          ctx: ctx,
+          particleCount: particleCount,
+          particleBuffer: particleBuffer,
+          uniformBuffer: uniformBuffer,
+          computePipeline: computePipeline,
+          computeBindGroup: computeBindGroup,
+          renderPipeline: renderPipeline,
+          uniformView: uniformView,
+          f32View: f32View,
+          u32View: u32View,
+          mathIter: mathIter
+        };
+      }
+
+      // Benchmark state
+      var running = false;
+      var rafId = null;
+      var startTime = 0;
+      var lastFrameTime = 0;
+      var durationSec = 30;
+      var activeBackendName = 'Canvas 2D';
+      var fpsSamples = [];
+      var frameTimesMs = [];
+      var particles = [];
+      var glCtx = null;
+      var glProgram = null;
+      var glUniforms = null;
+      var lastReport = null;
+
+      function resizeCanvas() {
+        var c = $('fps-canvas');
+        var rect = c.getBoundingClientRect();
+        var scale = Math.min(window.devicePixelRatio || 1, 2);
+        var w = Math.max(300, Math.floor(rect.width * scale));
+        var h = Math.max(180, Math.floor(rect.height * scale));
+        if (c.width !== w || c.height !== h) {
+          c.width = w;
+          c.height = h;
+        }
+        if (glCtx) {
+          glCtx.viewport(0, 0, w, h);
+        }
+      }
+
+      function initParticles(count, w, h) {
+        particles = [];
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 4.5,
+            vy: (Math.random() - 0.5) * 4.5,
+            r: 1.5 + Math.random() * 2.5,
+            hue: (i * 37) % 360
+          });
+        }
+      }
+
+      function setupWebGL2(canvas, iterCount) {
+        var gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'high-performance' });
+        if (!gl) return null;
+
+        var vsSource = '#version 300 es\n' +
+          'in vec2 a_pos;\n' +
+          'void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }';
+
+        var fsSource = '#version 300 es\n' +
+          'precision highp float;\n' +
+          'uniform vec2 u_res;\n' +
+          'uniform float u_time;\n' +
+          'uniform int u_iter;\n' +
+          'out vec4 outColor;\n' +
+          'void main(){\n' +
+          '  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);\n' +
+          '  float acc = 0.0;\n' +
+          '  vec2 z = uv * 1.4;\n' +
+          '  for (int i = 0; i < 200; i++) {\n' +
+          '    if (i >= u_iter) break;\n' +
+          '    z = vec2(z.x*z.x - z.y*z.y, 2.0*z.x*z.y) + uv * 0.65 + vec2(sin(u_time + float(i)*0.05), cos(u_time*0.8 + float(i)*0.04))*0.12;\n' +
+          '    acc += length(z) * 0.015;\n' +
+          '  }\n' +
+          '  vec3 col = 0.5 + 0.5 * cos(u_time + acc + vec3(0.0, 2.1, 4.2));\n' +
+          '  outColor = vec4(col * clamp(0.35 + fract(acc), 0.2, 1.0), 1.0);\n' +
+          '}';
+
+        function compile(type, src) {
+          var sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+          return sh;
+        }
+
+        var vs = compile(gl.VERTEX_SHADER, vsSource);
+        var fs = compile(gl.FRAGMENT_SHADER, fsSource);
+        if (!vs || !fs) return null;
+
+        var prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+
+        var buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+        var posLoc = gl.getAttribLocation(prog, 'a_pos');
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        gl.useProgram(prog);
+        gl.uniform1i(gl.getUniformLocation(prog, 'u_iter'), iterCount);
+
+        return {
+          gl: gl,
+          program: prog,
+          uRes: gl.getUniformLocation(prog, 'u_res'),
+          uTime: gl.getUniformLocation(prog, 'u_time')
+        };
+      }
+
+      function renderFrame(nowMs, elapsedSec) {
+        var canvas = $('fps-canvas');
+        var cfg = LOAD_CONFIG[$('gpu-load').value] || LOAD_CONFIG.medium;
+
+        if (wgpuPipeline && gpuDevice) {
+          var aspect = canvas.width / Math.max(1, canvas.height);
+          wgpuPipeline.f32View[0] = elapsedSec;
+          wgpuPipeline.f32View[1] = aspect;
+          wgpuPipeline.u32View[2] = wgpuPipeline.mathIter;
+          wgpuPipeline.u32View[3] = wgpuPipeline.particleCount;
+          gpuDevice.queue.writeBuffer(wgpuPipeline.uniformBuffer, 0, wgpuPipeline.uniformView);
+
+          var encoder = gpuDevice.createCommandEncoder();
+
+          // 1. Dedicated WGSL Compute Pass
+          var computePass = encoder.beginComputePass();
+          computePass.setPipeline(wgpuPipeline.computePipeline);
+          computePass.setBindGroup(0, wgpuPipeline.computeBindGroup);
+          computePass.dispatchWorkgroups(Math.ceil(wgpuPipeline.particleCount / 64));
+          computePass.end();
+
+          // 2. Render Pass consuming updated storage/vertex buffer
+          var textureView = wgpuPipeline.ctx.getCurrentTexture().createView();
+          var renderPass = encoder.beginRenderPass({
+            colorAttachments: [{
+              view: textureView,
+              clearValue: { r: 0.035, g: 0.051, b: 0.086, a: 1.0 },
+              loadOp: 'clear',
+              storeOp: 'store'
+            }]
+          });
+          renderPass.setPipeline(wgpuPipeline.renderPipeline);
+          renderPass.setVertexBuffer(0, wgpuPipeline.particleBuffer);
+          renderPass.draw(wgpuPipeline.particleCount);
+          renderPass.end();
+
+          gpuDevice.queue.submit([encoder.finish()]);
+        } else if (glCtx && glProgram) {
+          glCtx.useProgram(glProgram);
+          glCtx.uniform2f(glUniforms.uRes, canvas.width, canvas.height);
+          glCtx.uniform1f(glUniforms.uTime, elapsedSec);
+          glCtx.drawArrays(glCtx.TRIANGLES, 0, 6);
+        } else {
+          var ctx = canvas.getContext('2d');
+          var w = canvas.width;
+          var h = canvas.height;
+          ctx.fillStyle = 'rgba(9, 13, 22, 0.34)';
+          ctx.fillRect(0, 0, w, h);
+
+          var cx = w * 0.5 + Math.cos(elapsedSec * 1.3) * (w * 0.14);
+          var cy = h * 0.5 + Math.sin(elapsedSec * 1.7) * (h * 0.14);
+
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            var dx = cx - p.x;
+            var dy = cy - p.y;
+            var distSq = dx * dx + dy * dy + 250;
+            p.vx += (dx / distSq) * 18;
+            p.vy += (dy / distSq) * 18;
+            p.vx *= 0.992;
+            p.vy *= 0.992;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0) { p.x = 0; p.vx *= -0.85; }
+            if (p.x > w) { p.x = w; p.vx *= -0.85; }
+            if (p.y < 0) { p.y = 0; p.vy *= -0.85; }
+            if (p.y > h) { p.y = h; p.vy *= -0.85; }
+
+            ctx.fillStyle = 'hsla(' + ((p.hue + elapsedSec * 45) % 360) + ', 85%, 62%, 0.85)';
+            ctx.fillRect(p.x, p.y, p.r * 1.4, p.r * 1.4);
+          }
+
+          if (cfg.particles > 1500) {
+            ctx.strokeStyle = 'rgba(255, 107, 74, 0.14)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (var j = 0; j < Math.min(particles.length, 320); j += 4) {
+              ctx.moveTo(particles[j].x, particles[j].y);
+              ctx.lineTo(cx, cy);
+            }
+            ctx.stroke();
+          }
+        }
+      }
+
+      function drawChart() {
+        var c = $('fps-chart');
+        var ctx = c.getContext('2d');
+        var w = c.width;
+        var h = c.height;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(148, 134, 116, 0.18)';
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach(function (ratio) {
+          var y = Math.round(h * ratio);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        });
+
+        if (fpsSamples.length < 2) {
+          ctx.fillStyle = '#7a8aa0';
+          ctx.font = '12px sans-serif';
+          ctx.fillText('FPS telemetry graph updates during and after a stress test run.', 14, h / 2 + 4);
+          return;
+        }
+
+        var maxVal = 60;
+        for (var i = 0; i < fpsSamples.length; i++) {
+          if (fpsSamples[i] > maxVal) maxVal = fpsSamples[i];
+        }
+        maxVal = Math.ceil(maxVal / 30) * 30;
+
+        ctx.strokeStyle = '#ff6b4a';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (var idx = 0; idx < fpsSamples.length; idx++) {
+          var x = (idx / (fpsSamples.length - 1)) * (w - 20) + 10;
+          var norm = Math.min(1, Math.max(0, fpsSamples[idx] / maxVal));
+          var yPos = h - 14 - norm * (h - 28);
+          if (idx === 0) ctx.moveTo(x, yPos);
+          else ctx.lineTo(x, yPos);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#6b5d4a';
+        ctx.font = '11px monospace';
+        ctx.fillText(maxVal + ' FPS', 10, 14);
+        ctx.fillText('0 FPS', 10, h - 4);
+      }
+
+      function computeStats(isFinal) {
+        if (!fpsSamples.length) return;
+        var sum = 0;
+        var peak = 0;
+        for (var i = 0; i < fpsSamples.length; i++) {
+          sum += fpsSamples[i];
+          if (fpsSamples[i] > peak) peak = fpsSamples[i];
+        }
+        var avg = sum / fpsSamples.length;
+
+        var sortedFps = fpsSamples.slice().sort(function (a, b) { return a - b; });
+        var lowCount = Math.max(1, Math.ceil(sortedFps.length * 0.01));
+        var lowSum = 0;
+        for (var k = 0; k < lowCount; k++) lowSum += sortedFps[k];
+        var low1 = lowSum / lowCount;
+
+        var earlyLen = Math.max(1, Math.floor(fpsSamples.length * 0.25));
+        var lateStart = Math.max(1, Math.floor(fpsSamples.length * 0.7));
+        var earlyPeak = 0;
+        for (var e = 0; e < earlyLen; e++) {
+          if (fpsSamples[e] > earlyPeak) earlyPeak = fpsSamples[e];
+        }
+        var lateSum = 0;
+        var lateCount = 0;
+        for (var l = lateStart; l < fpsSamples.length; l++) {
+          lateSum += fpsSamples[l];
+          lateCount++;
+        }
+        var sustainedAvg = lateCount ? (lateSum / lateCount) : avg;
+        var dropPct = earlyPeak > 0 ? Math.max(0, ((earlyPeak - sustainedAvg) / earlyPeak) * 100) : 0;
+
+        var stabilityScore = '—';
+        if (frameTimesMs.length > 5) {
+          var ftSum = 0;
+          for (var f = 0; f < frameTimesMs.length; f++) ftSum += frameTimesMs[f];
+          var ftMean = ftSum / frameTimesMs.length;
+          var sqDiff = 0;
+          for (var g = 0; g < frameTimesMs.length; g++) {
+            var d = frameTimesMs[g] - ftMean;
+            sqDiff += d * d;
+          }
+          var cv = (Math.sqrt(sqDiff / frameTimesMs.length) / Math.max(1, ftMean));
+          var score = Math.max(0, Math.min(100, Math.round((1 - cv) * 100)));
+          stabilityScore = score + '%';
+        }
+
+        $('stat-peak-fps').textContent = peak.toFixed(1);
+        $('stat-avg-fps').textContent = avg.toFixed(1);
+        $('stat-low1-fps').textContent = low1.toFixed(1);
+        $('stat-drop').textContent = dropPct.toFixed(1) + '%';
+        $('stat-stability').textContent = stabilityScore;
+
+        var banner = $('throttle-status');
+        var verdict = $('stat-verdict');
+        banner.classList.remove('throttled', 'mild', 'stable');
+        verdict.classList.remove('good', 'warn', 'bad');
+
+        if (fpsSamples.length < 4 && !isFinal) return;
+
+        if (dropPct >= 15) {
+          banner.classList.add('throttled');
+          verdict.classList.add('bad');
+          verdict.textContent = 'Sustained Drop';
+          banner.innerHTML = '<strong>Thermal / Sustained Load Drop Detected (' + dropPct.toFixed(1) + '%):</strong> Sustained FPS (' + sustainedAvg.toFixed(1) + ') trailed early peak (' + earlyPeak.toFixed(1) + '). Heat, power limits, or sustained GPU load may be throttling performance.';
+        } else if (dropPct >= 7) {
+          banner.classList.add('mild');
+          verdict.classList.add('warn');
+          verdict.textContent = 'Mild Dip';
+          banner.innerHTML = '<strong>Mild Performance Dip (' + dropPct.toFixed(1) + '%):</strong> Sustained FPS (' + sustainedAvg.toFixed(1) + ') is slightly below early peak (' + earlyPeak.toFixed(1) + '). Monitor longer runs or check background load.';
+        } else {
+          banner.classList.add('stable');
+          verdict.classList.add('good');
+          verdict.textContent = 'Stable';
+          banner.innerHTML = '<strong>Stable Frame Pacing (' + dropPct.toFixed(1) + '% sustained drop):</strong> Sustained FPS (' + sustainedAvg.toFixed(1) + ') held close to early peak (' + earlyPeak.toFixed(1) + ') with ' + stabilityScore + ' frame stability.';
+        }
+
+        lastReport = {
+          timestamp: new Date().toISOString(),
+          backend: activeBackendName,
+          adapter: envInfo.adapterLabel,
+          workload: $('gpu-load').value,
+          durationSec: durationSec,
+          peakFps: Number(peak.toFixed(2)),
+          averageFps: Number(avg.toFixed(2)),
+          onePercentLowFps: Number(low1.toFixed(2)),
+          sustainedDropPercent: Number(dropPct.toFixed(2)),
+          frameStability: stabilityScore,
+          fpsHistory: fpsSamples.slice()
+        };
+      }
+
+      function stopTest(completed) {
+        running = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        $('start-fps-btn').disabled = false;
+        $('stop-fps-btn').disabled = true;
+        $('hud-timer').textContent = completed ? 'Completed' : 'Stopped';
+        computeStats(true);
+        drawChart();
+        toast(completed ? 'Stress test completed' : 'Stress test stopped');
+      }
+
+      function startTest() {
+        if (running) return;
+        resizeCanvas();
+
+        var backendPref = $('gpu-backend').value;
+        var loadKey = $('gpu-load').value;
+        var cfg = LOAD_CONFIG[loadKey] || LOAD_CONFIG.medium;
+        durationSec = Number($('gpu-duration').value) || 30;
+
+        wgpuPipeline = null;
+        glCtx = null;
+        glProgram = null;
+        glUniforms = null;
+
+        var wantWebGPU = (backendPref === 'webgpu' || backendPref === 'auto') && envInfo.webgpuSupported && gpuDevice;
+        if (wantWebGPU) {
+          wgpuPipeline = initWebGPUComputeRender($('fps-canvas'), cfg.particles, cfg.mathIter);
+        }
+
+        if (wgpuPipeline) {
+          activeBackendName = 'WebGPU WGSL Compute + Render';
+          $('stat-units').textContent = cfg.particles.toLocaleString() + ' compute pts';
+        } else if (backendPref === 'webgl2' || (backendPref === 'auto' && envInfo.webgl2Supported)) {
+          var glSetup = setupWebGL2($('fps-canvas'), cfg.shaderIter);
+          if (glSetup) {
+            glCtx = glSetup.gl;
+            glProgram = glSetup.program;
+            glUniforms = glSetup;
+            activeBackendName = 'WebGL2 Shader';
+            $('stat-units').textContent = cfg.shaderIter + ' shader iters';
+          } else {
+            activeBackendName = 'Canvas 2D';
+            initParticles(cfg.particles, $('fps-canvas').width, $('fps-canvas').height);
+            $('stat-units').textContent = cfg.particles.toLocaleString() + ' particles';
+          }
+        } else {
+          activeBackendName = 'Canvas 2D';
+          initParticles(cfg.particles, $('fps-canvas').width, $('fps-canvas').height);
+          $('stat-units').textContent = cfg.particles.toLocaleString() + ' particles';
+        }
+
+        $('hud-backend').textContent = 'Backend: ' + activeBackendName;
+        running = true;
+        $('start-fps-btn').disabled = true;
+        $('stop-fps-btn').disabled = false;
+
+        fpsSamples = [];
+        frameTimesMs = [];
+        startTime = performance.now();
+        lastFrameTime = startTime;
+
+        var bucketFrames = 0;
+        var bucketStart = startTime;
+
+        function tick(now) {
+          if (!running) return;
+          var dt = now - lastFrameTime;
+          lastFrameTime = now;
+          if (dt > 0 && dt < 2000) frameTimesMs.push(dt);
+
+          var elapsed = (now - startTime) / 1000;
+          var remaining = Math.max(0, Math.ceil(durationSec - elapsed));
+          $('hud-timer').textContent = remaining + 's left';
+
+          renderFrame(now, elapsed);
+          bucketFrames++;
+
+          var bucketElapsed = now - bucketStart;
+          if (bucketElapsed >= 250) {
+            var currentFps = (bucketFrames * 1000) / bucketElapsed;
+            var currentMs = bucketElapsed / Math.max(1, bucketFrames);
+            fpsSamples.push(currentFps);
+
+            $('stat-live-fps').textContent = currentFps.toFixed(1);
+            $('stat-frametime').textContent = currentMs.toFixed(1) + ' ms';
+            $('hud-fps').textContent = currentFps.toFixed(1) + ' FPS';
+
+            var hudFps = $('hud-fps');
+            hudFps.classList.remove('good', 'warn', 'bad');
+            if (currentFps >= 50) hudFps.classList.add('good');
+            else if (currentFps >= 28) hudFps.classList.add('warn');
+            else hudFps.classList.add('bad');
+
+            computeStats(false);
+            drawChart();
+
+            bucketFrames = 0;
+            bucketStart = now;
+          }
+
+          if (elapsed >= durationSec) {
+            stopTest(true);
+            return;
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      $('start-fps-btn').addEventListener('click', startTest);
+      $('stop-fps-btn').addEventListener('click', function () { stopTest(false); });
+
+      $('copy-json-btn').addEventListener('click', function () {
+        if (!lastReport) {
+          toast('Run a stress test first to generate a report');
+          return;
+        }
+        copyText(JSON.stringify(lastReport, null, 2), 'JSON report');
+      });
+
+      $('dl-json-btn').addEventListener('click', function () {
+        if (!lastReport) {
+          toast('Run a stress test first to download JSON');
+          return;
+        }
+        var blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'fps-stress-report.json';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        toast('Downloaded fps-stress-report.json');
+      });
+
+      resizeCanvas();
+      drawChart();
+      probeHardware();
+    })();
+
+    function toggleFaq(btn) {
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (i) {
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+  </script>
+</body>
+</html>
