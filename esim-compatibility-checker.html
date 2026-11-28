@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9759808041159779" 
+    crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MD16J6JVZ2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MD16J6JVZ2');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>eSIM Compatibility &amp; Dual-SIM Band Checker — Phone Models, Regions &amp; Roaming Bands</title>
+  <meta name="description" content="Free eSIM Compatibility & Dual-SIM Band Checker with destination roaming band matching. Check eSIM support, dual-SIM layouts, and 4G/5G band match status by travel country and regional variant." />
+  <meta name="keywords" content="esim compatibility checker, roaming band checker, 4g lte 5g bands by country, dual sim band checker, esim regional variants, travel band match" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://whatphone.github.io/esim-compatibility-checker" />
+  <meta property="og:title" content="eSIM Compatibility &amp; Dual-SIM Band Checker + Roaming Bands" />
+  <meta property="og:description" content="Check eSIM support, dual-SIM configurations, and travel country 4G/5G band match status across phone models and regional variants." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://whatphone.github.io/esim-compatibility-checker" />
+  <meta property="og:site_name" content="WhatPhone" />
+  <meta property="og:image" content="https://whatphone.github.io/images/esim-compatibility-checker.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="eSIM Compatibility &amp; Dual-SIM Band Checker + Roaming Bands" />
+  <meta name="twitter:description" content="Filter phone models by regional variant and check 4G/5G band match status for your travel country." />
+  <meta name="twitter:image" content="https://whatphone.github.io/images/esim-compatibility-checker.webp" />
+  <meta name="theme-color" content="#fdfbf7" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/apps.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <style>
+    .esim-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.75rem;margin-bottom:1rem}
+    .esim-result-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r-lg);padding:1rem 1.1rem;margin-bottom:.85rem;transition:border-color var(--transition)}
+    .esim-result-card:hover{border-color:var(--accent)}
+    .esim-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.55rem}
+    .esim-card-title{font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--heading);margin:0}
+    .esim-badges{display:flex;flex-wrap:wrap;gap:.35rem}
+    .esim-tag{font-size:.74rem;font-weight:700;padding:.22rem .6rem;border-radius:100px;border:1px solid var(--border2);background:var(--surface);color:var(--text)}
+    .esim-tag.yes{border-color:rgba(16,185,129,.45);color:var(--green);background:rgba(16,185,129,.08)}
+    .esim-tag.no{border-color:rgba(239,68,68,.45);color:#dc2626;background:rgba(239,68,68,.08)}
+    .esim-tag.warn{border-color:rgba(245,158,11,.45);color:#b45309;background:rgba(245,158,11,.08)}
+    .esim-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.45rem .85rem;font-size:.84rem;color:var(--text2);margin:.45rem 0}
+    .esim-meta b{color:var(--heading)}
+    .esim-note{font-size:.82rem;color:var(--text2);margin:.4rem 0 0;line-height:1.5}
+    .band-chip-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+    .band-chip{font-family:var(--font-mono);font-size:.74rem;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.18rem .5rem;border-radius:6px}
+    .band-chip.match{border-color:rgba(16,185,129,.5);color:var(--green);background:rgba(16,185,129,.08)}
+    .band-chip.miss{border-color:rgba(239,68,68,.45);color:#dc2626;background:rgba(239,68,68,.08)}
+    .roam-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r-lg);padding:1rem 1.1rem;margin-top:.65rem}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "eSIM Compatibility & Dual-SIM Band Checker",
+        "url": "https://whatphone.github.io/esim-compatibility-checker",
+        "description": "Free eSIM Compatibility and Dual-SIM Band Checker with destination roaming band matching to verify eSIM support, SIM slot layouts, and 4G/5G band match status before travel or upgrades.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "image": "https://whatphone.github.io/images/esim-compatibility-checker.webp",
+        "featureList": [
+          "Search and filter phone models by brand, regional variant, and SIM configuration",
+          "Interactive carrier and destination roaming band matcher by travel country",
+          "Dual-SIM layout comparison (eSIM-only, Dual eSIM, eSIM + Nano-SIM, Dual Nano-SIM)",
+          "4G LTE and 5G band compatibility notes for international travel and upgrades",
+          "JSON report copy and download"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "WhatPhone",
+          "url": "https://whatphone.github.io/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I check if my current phone supports eSIM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dial *#06# on your phone keypad to see if an EID (Embedded Identity Document) appears, or check Settings -> Cellular / SIM Manager for an Add eSIM option. Also verify your exact regional model code because some China or Hong Kong variants omit eSIM hardware."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the destination roaming band checker work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select a travel destination country and a phone variant (or enter custom 4G/5G bands) to compare the phone's supported LTE and 5G bands against key bands used in that destination."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do regional variants of the same phone model have different eSIM or SIM slot support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Manufacturers tailor SIM hardware and cellular bands per region. For example, US iPhone models from iPhone 14 onward are eSIM-only without a physical SIM tray, whereas Mainland China models generally use dual physical SIM trays without eSIM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use a physical SIM and a travel eSIM at the same time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On models with an eSIM + Nano-SIM or Dual eSIM layout, you can typically keep your primary number active while using a travel eSIM for data, subject to carrier and dual-SIM concurrency limits."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Check eSIM Compatibility & Destination Roaming Bands",
+        "image": "https://whatphone.github.io/images/esim-compatibility-checker.webp",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Filter by brand, region, and SIM layout",
+            "text": "Select a phone brand, regional SKU, or SIM configuration, or search by model name."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Pick your travel destination country & device variant",
+            "text": "Choose a destination country and phone variant in the Roaming Band Checker to see 4G LTE and 5G band match status."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Verify on-device before activating",
+            "text": "Dial *#06# to check for an EID and confirm the phone is carrier-unlocked before purchasing a travel or local eSIM."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://whatphone.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://whatphone.github.io/tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "eSIM Compatibility & Dual-SIM Band Checker",
+            "item": "https://whatphone.github.io/esim-compatibility-checker"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header Placeholder -->
+  <header id="site-header" role="banner"></header>
+
+  <div class="app-page" id="main-content">
+    <div class="app-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tools.html">Tools</a></li>
+            <li aria-current="page">eSIM Compatibility &amp; Dual-SIM Band Checker</li>
+          </ol>
+        </nav>
+        <h1>eSIM Compatibility &amp; Dual-SIM Band Checker</h1>
+        <p>Check eSIM support, dual-SIM layouts, and 4G/5G frequency band notes across phone models, filter across regional variants, and test destination roaming band match status by travel country.</p>
+        <ul class="jump" aria-label="On this page">
+          <li><a href="#tool">Model Checker</a></li>
+          <li><a href="#roaming-checker">Roaming Band Match</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#variants">Regional Variants</a></li>
+          <li><a href="#bands">4G &amp; 5G Bands</a></li>
+          <li><a href="#use-cases">Use Cases</a></li>
+          <li><a href="#tips">Travel Tips</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main class="app-main" id="tool">
+      <div>
+        <!-- Panel 1: Interactive eSIM & Regional Variant Checker -->
+        <section class="panel" aria-labelledby="p1">
+          <h2 class="panel-title" id="p1">1. Filter Phone Models, Regional Variants &amp; SIM Layouts</h2>
+
+          <div class="esim-filters">
+            <div class="field" style="margin-bottom:0">
+              <label for="esim-search">Model Search</label>
+              <input type="search" id="esim-search" placeholder="e.g. iPhone 16, Pixel 9, Galaxy S25..." autocomplete="off" />
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="esim-brand">Brand</label>
+              <select id="esim-brand">
+                <option value="all" selected>All Brands</option>
+                <option value="Apple">Apple iPhone</option>
+                <option value="Samsung">Samsung Galaxy</option>
+                <option value="Google">Google Pixel</option>
+                <option value="OnePlus">OnePlus</option>
+                <option value="Xiaomi">Xiaomi / Redmi</option>
+                <option value="Nothing">Nothing</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="esim-region">Regional Variant</label>
+              <select id="esim-region">
+                <option value="all" selected>All Regions</option>
+                <option value="Global / EU">Global / EU</option>
+                <option value="United States">United States</option>
+                <option value="China / HK">Mainland China / HK</option>
+                <option value="South Asia / MENA">South Asia / MENA</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="esim-sim-filter">eSIM &amp; SIM Layout</label>
+              <select id="esim-sim-filter">
+                <option value="all" selected>All Configurations</option>
+                <option value="esim-supported">eSIM Supported</option>
+                <option value="esim-only">eSIM-Only (No SIM Tray)</option>
+                <option value="dual-sim">Dual SIM (eSIM + Nano / Dual eSIM)</option>
+                <option value="no-esim">No eSIM / Physical Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:.25rem;margin-bottom:1rem">
+            <button type="button" class="btn-ghost" id="esim-reset-filters">Reset Filters</button>
+            <button type="button" class="btn-ghost" id="esim-copy-json">Copy Filtered JSON</button>
+            <button type="button" class="btn-ghost" id="esim-dl-json">Download JSON</button>
+          </div>
+
+          <div class="stats" style="margin-top:0;margin-bottom:1rem">
+            <div class="stat"><small>Matching Variants</small><strong id="esim-count">0</strong></div>
+            <div class="stat"><small>eSIM Ready</small><strong id="esim-ready-count" style="color:var(--green)">0</strong></div>
+            <div class="stat"><small>eSIM-Only</small><strong id="esim-only-count">0</strong></div>
+            <div class="stat"><small>No eSIM</small><strong id="esim-no-count">0</strong></div>
+          </div>
+
+          <div id="esim-results" role="region" aria-label="Filtered eSIM compatibility results"></div>
+        </section>
+
+        <!-- Panel 2: Interactive Carrier & Destination Roaming Band Checker -->
+        <section class="panel" id="roaming-checker" aria-labelledby="p2">
+          <h2 class="panel-title" id="p2">2. Destination Roaming &amp; Carrier Band Match Checker</h2>
+          <p style="font-size:.86rem;color:var(--text2);margin:-.35rem 0 .9rem">Pick a travel destination country and a phone variant (or enter custom bands) to see 4G LTE and 5G band match status before you fly.</p>
+
+          <div class="row">
+            <div class="field">
+              <label for="roam-country">Travel Destination Country</label>
+              <select id="roam-country">
+                <option value="US" selected>United States (4G B2/B4/B12/B66/B71 · 5G n41/n77/n71)</option>
+                <option value="UK_EU">United Kingdom &amp; EU (4G B1/B3/B7/B20 · 5G n1/n3/n28/n78)</option>
+                <option value="JP">Japan (4G B1/B3/B8/B18/B19/B26 · 5G n77/n78/n79)</option>
+                <option value="UAE">United Arab Emirates (4G B1/B3/B7/B20 · 5G n1/n3/n28/n78)</option>
+                <option value="PK">Pakistan (4G B1/B3/B8 · 5G n78 / 3.5 GHz)</option>
+                <option value="IN">India (4G B1/B3/B5/B8/B40 · 5G n28/n78)</option>
+                <option value="AU">Australia (4G B1/B3/B7/B28 · 5G n7/n28/n78)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="roam-device">Device Variant to Match</label>
+              <select id="roam-device"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="roam-custom-bands">Device Bands (Auto-filled from selected variant, or edit comma-separated bands like B1, B3, B20, n78)</label>
+            <input type="text" id="roam-custom-bands" placeholder="e.g. B1, B3, B7, B20, n1, n3, n28, n78" />
+          </div>
+
+          <div class="roam-box" id="roam-output" role="region" aria-live="polite"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-app" id="roam-copy-btn">Copy Roaming Match Report</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar Component Placeholder -->
+      <aside class="app-side" id="site-sidebar" aria-label="Quick self-check guide and related tools">
+        <div class="panel">
+          <h2 class="panel-title">Quick Self-Check (*#06#)</h2>
+          <div class="info-row"><span>EID Check</span><span>Dial *#06#</span></div>
+          <div class="info-row"><span>iOS Path</span><span>Settings → Cellular</span></div>
+          <div class="info-row"><span>Android Path</span><span>SIM Manager → eSIM</span></div>
+          <div class="info-row"><span>Your Viewport</span><span id="side-vp">—</span></div>
+          <p class="note">Seeing an <strong>EID</strong> number when dialing *#06# indicates eSIM hardware, though carrier lock and regional firmware still apply.</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">100% Client-Side</h2>
+          <p style="margin:0;color:var(--text2);font-size:.88rem;line-height:1.6">All model filtering, destination band matching, and JSON exports run locally in your browser with no server uploads.</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">More Free Web Tools</h2>
+          <a href="index.html" class="tool-link"><span aria-hidden="true">📱</span> What Phone Do I Have?</a>
+          <a href="widevine-l1-hdr-test.html" class="tool-link"><span aria-hidden="true">🎬</span> Widevine L1 &amp; HDR Checker</a>
+          <a href="fps-stress-test.html" class="tool-link"><span aria-hidden="true">⚡</span> WebGPU &amp; Mobile GPU FPS Test</a>
+          <a href="telegram-link-generator.html" class="tool-link"><span aria-hidden="true">✈️</span> Telegram Link Generator</a>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Section 1: How It Works -->
+    <section class="sx" id="how" aria-labelledby="how-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Step by Step</p>
+        <h2 id="how-h">How to Use the eSIM Compatibility &amp; Roaming Band Checker</h2>
+        <p class="sx-lead">Verify eSIM support, dual-SIM slot layouts, and destination 4G/5G band matching before travel or upgrades.</p>
+        <ol class="steps">
+          <li><strong>Filter by brand, region, and SIM layout.</strong>Choose your phone brand, regional variant (Global/EU, US, China/HK, South Asia/MENA), or SIM configuration.</li>
+          <li><strong>Select a travel destination country.</strong>Pick your destination in the Roaming Band Checker to compare key 4G LTE and 5G bands against your phone's supported bands.</li>
+          <li><strong>Check matched vs. missing bands.</strong>Green chips show bands supported by your selection; red chips highlight destination bands missing from your list.</li>
+          <li><strong>Verify on-device before activating.</strong>Dial <span class="refcode">*#06#</span> to check for an EID and confirm the phone is carrier-unlocked before buying a travel or local eSIM.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 2: Features -->
+    <section class="sx sx-alt" id="features" aria-labelledby="features-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Features</p>
+        <h2 id="features-h">Built for Travel Planning &amp; Device Upgrades</h2>
+        <p class="sx-lead">Catch regional SIM and frequency band mismatches before purchasing a phone or travel eSIM.</p>
+        <div class="fgrid">
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">🌍</div>
+            <h3>Regional Variant Filtering</h3>
+            <p>Compare Global/EU, US, Mainland China/HK, and South Asia/MENA variants side by side.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">🗺️</div>
+            <h3>Destination Band Matcher</h3>
+            <p>Check 4G LTE and 5G band match status against key bands used in your travel country.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">📶</div>
+            <h3>Dual-SIM Layout Clarity</h3>
+            <p>Distinguish eSIM-only models, eSIM + physical SIM slots, and dual physical SIM variants.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">✏️</div>
+            <h3>Custom Band Override</h3>
+            <p>Edit the band list manually to match your exact phone model's spec sheet before traveling.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">✈️</div>
+            <h3>Pre-Travel &amp; Upgrade Checklist</h3>
+            <p>Spot common pitfalls like carrier locks, regional eSIM differences, or missing physical SIM trays.</p>
+          </div>
+          <div class="fcard">
+            <div class="ic" aria-hidden="true">📄</div>
+            <h3>JSON Summary Export</h3>
+            <p>Copy or download filtered device compatibility or roaming band match results as JSON.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Regional Variants Explained -->
+    <section class="sx" id="variants" aria-labelledby="variants-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Regional Differences</p>
+        <h2 id="variants-h">Why Regional Variants Matter for eSIM &amp; Dual-SIM</h2>
+        <div class="split">
+          <div class="split-text">
+            <p class="sx-lead" style="margin-bottom:1rem">Two phones with the same marketing name can ship with different SIM hardware and band sets depending on region.</p>
+            <p>For example, US iPhone models starting with the iPhone 14 lineup are eSIM-only without a physical nano-SIM tray, whereas Mainland China models generally use dual physical SIM trays without eSIM support, and Hong Kong variants vary by model. Similarly, 5G C-band allocations can differ between <span class="refcode">n77</span> (3.3–4.2 GHz) and <span class="refcode">n78</span> (3.3–3.8 GHz) across markets.</p>
+            <ul class="ticks">
+              <li><strong>eSIM-Only Variants:</strong> Require eSIM profiles for cellular service—check carrier support before upgrading.</li>
+              <li><strong>Dual Physical SIM Variants:</strong> Convenient for two physical SIMs, but may omit eSIM hardware on certain regional SKUs.</li>
+              <li><strong>5G Band Nuances:</strong> Check whether your destination relies primarily on <span class="refcode">n78</span>, <span class="refcode">n77</span>, <span class="refcode">n41</span>, or <span class="refcode">n28</span>.</li>
+            </ul>
+          </div>
+          <div class="specs-visual" aria-label="Summary of common regional SIM configurations">
+            <div class="spec-line"><span class="spec-line-key">Global / EU Flagships</span><span class="spec-line-val" style="color:var(--green)">eSIM + Nano / Dual eSIM</span></div>
+            <div class="spec-line"><span class="spec-line-key">US iPhone (14 &amp; Newer)</span><span class="spec-line-val">eSIM-Only (No Tray)</span></div>
+            <div class="spec-line"><span class="spec-line-key">Mainland China iPhones</span><span class="spec-line-val">Dual Nano-SIM (No eSIM)</span></div>
+            <div class="spec-line"><span class="spec-line-key">Budget / Select Regional</span><span class="spec-line-val">Often Physical SIM Only</span></div>
+            <div class="spec-line"><span class="spec-line-key">On-Device Quick Check</span><span class="spec-line-val">Dial *#06# for EID</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 4G & 5G Bands Reference -->
+    <section class="sx sx-alt" id="bands" aria-labelledby="bands-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Frequency Bands</p>
+        <h2 id="bands-h">Common 4G LTE &amp; 5G Band Groups for Travel</h2>
+        <p class="sx-lead">Band support varies by regional model and carrier deployment—always verify destination carrier bands.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Band Group</th>
+                <th>Examples</th>
+                <th>Practical Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>4G LTE Core Bands</strong></td>
+                <td><span class="refcode">B1, B3, B7, B20, B28</span></td>
+                <td>Widely deployed across Europe, Asia, and international roaming networks</td>
+              </tr>
+              <tr>
+                <td><strong>5G Sub-6 GHz (Low/Mid)</strong></td>
+                <td><span class="refcode">n1, n3, n28, n41, n77, n78</span></td>
+                <td>Common low- and mid-band 5G frequencies across global networks</td>
+              </tr>
+              <tr>
+                <td><strong>5G mmWave (FR2)</strong></td>
+                <td><span class="refcode">n257, n258, n260, n261</span></td>
+                <td>High-frequency short-range spectrum deployed in select markets and venues</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Use Cases -->
+    <section class="sx" id="use-cases" aria-labelledby="use-cases-h">
+      <div class="sx-inner">
+        <p class="sx-eyebrow">Use Cases</p>
+        <h2 id="use-cases-h">Before You Travel or Upgrade Your Phone</h2>
+        <p class="sx-lead">Practical checks for frequent travelers, importers, and upgraders.</p>
+        <div class="ugrid">
+          <div class="ucard">
+            <h3>International Travel eSIMs</h3>
+            <p>Confirm eSIM support, carrier unlock status, and destination 4G/5G band overlap before departure.</p>
+          </div>
+          <div class="ucard">
+            <h3>Buying Imported or Used Phones</h3>
+            <p>Check regional variant differences, EID presence, and band compatibility before buying a device from another market.</p>
+          </div>
+          <div class="ucard">
+            <h3>Dual-Number Work + Personal</h3>
+            <p>Pick a dual-SIM layout that fits whether you prefer two physical SIMs, a physical SIM + eSIM, or dual eSIMs.</p>
+          </div>
+          <div class="ucard">
+            <h3>Upgrading to eSIM-Only Models</h3>
+            <p>Ensure your primary carrier supports eSIM transfer/activation if moving to an eSIM-only variant.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Travel & Upgrade Tips -->
+    <section class="sx sx-alt" id="tips" aria-labelledby="tips-h">
+      <div class="sx-inner narrow">
+        <p class="sx-eyebrow">Best Practices</p>
+        <h2 id="tips-h">Tips Before Buying or Activating an eSIM</h2>
+        <ul class="ticks">
+          <li>Dial <span class="refcode">*#06#</span> on your device to inspect IMEI and EID details before purchasing a travel eSIM.</li>
+          <li>Verify carrier lock status in settings so your device is not restricted to a single home operator.</li>
+          <li>Install or prepare your eSIM while on reliable Wi-Fi before departure, and check local registration rules if using a local SIM/eSIM.</li>
+          <li>Cross-check exact model numbers on the manufacturer's regional spec sheet for final confirmation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 7: FAQ -->
+    <section class="sx" id="faq" aria-labelledby="faq-h">
+      <div class="sx-inner narrow">
+        <p class="sx-eyebrow">FAQ</p>
+        <h2 id="faq-h">Frequently Asked Questions</h2>
+        <div class="faq-list" role="list">
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa0" onclick="toggleFaq(this)">
+              <span>How can I check if my current phone supports eSIM?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa0" role="region">
+              <p>Dial <span class="refcode">*#06#</span> to look for an EID number and check Settings → Cellular / SIM Manager for an Add eSIM option, while verifying your exact regional model.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa1" onclick="toggleFaq(this)">
+              <span>How does the destination roaming band checker work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa1" role="region">
+              <p>Select a travel destination country and phone variant (or enter custom bands) to compare your supported LTE and 5G bands against key bands used in that destination.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa2" onclick="toggleFaq(this)">
+              <span>Why do regional variants of the same phone model have different eSIM or SIM slot support?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa2" role="region">
+              <p>Manufacturers configure SIM hardware and cellular bands for specific markets—such as eSIM-only US iPhone models from iPhone 14 onward versus dual physical SIM trays on Mainland China models.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa3" onclick="toggleFaq(this)">
+              <span>Can I use a physical SIM and a travel eSIM at the same time?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="fa3" role="region">
+              <p>On devices with an eSIM + Nano-SIM or Dual eSIM layout, you can typically run two lines at once depending on device and carrier rules.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer Placeholder -->
+  <footer id="site-footer" role="contentinfo"></footer>
+
+  <!-- Separate JS Components -->
+  <script src="js/header.js" defer></script>
+  <script src="js/footer.js" defer></script>
+  <script src="js/sidebar.js" defer></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var DEVICES = [
+        {
+          brand: 'Apple',
+          model: 'iPhone 17 / 17 Pro / 17 Pro Max',
+          region: 'Global / EU',
+          esim: true,
+          esimOnly: false,
+          simLayout: 'eSIM + Nano-SIM (Dual eSIM)',
+          bands: ['B1', 'B3', 'B7', 'B8', 'B20', 'B28', 'n1', 'n3', 'n28', 'n77', 'n78'],
+          bandLabels: ['LTE B1/B3/B7/B8/B20/B28', '5G n1/n3/n28/n77/n78'],
+          note: 'Global/EU models support eSIM alongside a physical nano-SIM slot.'
+        },
+        {
+          brand: 'Apple',
+          model: 'iPhone 17 / 17 Pro / 17 Pro Max',
+          region: 'United States',
+          esim: true,
+          esimOnly: true,
+          simLayout: 'eSIM-Only (Dual Active eSIM)',
+          bands: ['B2', 'B4', 'B5', 'B12', 'B13', 'B66', 'B71', 'n2', 'n5', 'n25', 'n41', 'n66', 'n71', 'n77', 'n258', 'n260', 'n261'],
+          bandLabels: ['LTE B2/B4/B12/B66/B71', '5G n41/n71/n77', 'mmWave n258/n260/n261'],
+          note: 'US iPhone models omit the physical nano-SIM tray and rely on eSIM.'
+        },
+        {
+          brand: 'Apple',
+          model: 'iPhone 16 / 16 Pro / 16 Pro Max',
+          region: 'China / HK',
+          esim: false,
+          esimOnly: false,
+          simLayout: 'Dual Nano-SIM (No eSIM)',
+          bands: ['B1', 'B3', 'B5', 'B7', 'B8', 'B28', 'n1', 'n3', 'n28', 'n41', 'n77', 'n78', 'n79'],
+          bandLabels: ['LTE B1/B3/B5/B7/B8/B28', '5G n1/n3/n28/n41/n77/n78/n79'],
+          note: 'Mainland China iPhones use dual physical SIM trays without eSIM support; verify Hong Kong SKUs by model.'
+        },
+        {
+          brand: 'Apple',
+          model: 'iPhone 15 / 15 Pro / 15 Pro Max',
+          region: 'Global / EU',
+          esim: true,
+          esimOnly: false,
+          simLayout: 'eSIM + Nano-SIM (Dual eSIM)',
+          bands: ['B1', 'B3', 'B7', 'B8', 'B20', 'B28', 'n1', 'n3', 'n28', 'n77', 'n78'],
+          bandLabels: ['LTE B1/B3/B7/B8/B20/B28', '5G n1/n3/n28/n77/n78'],
+          note: 'Supports eSIM plus physical nano-SIM on international/EU models.'
+        },
+        {
+          brand: 'Apple',
+          model: 'iPhone 14 / 14 Pro / 14 Pro Max',
+          region: 'United States',
+          esim: true,
+          esimOnly: true,
+          simLayout: 'eSIM-Only (Dual Active eSIM)',
+          bands: ['B2', 'B4', 'B5', 'B12', 'B66', 'B71', 'n2', 'n5', 'n41', 'n66', 'n71', 'n77', 'n260', 'n261'],
+          bandLabels: ['LTE B2/B4/B12/B66/B71', '5G n41/n71/n77', 'mmWave n260/n261'],
+          note: 'First iPhone lineup sold as eSIM-only in the US.'
+        },
+        {
+          brand: 'Samsung',
+          model: 'Galaxy S25 / S25+ / S25 Ultra',
+          region: 'Global / EU',
+          esim: true,
+          esimOnly: false,
+          simLayout: 'Dual Nano-SIM + eSIM',
+          bands: ['B1', 'B3', 'B5', 'B7', 'B8', 'B20', 'B28', 'n1', 'n3', 'n7', 'n28', 'n77', 'n78'],
+          bandLabels: ['LTE B1/B3/B7/B20/B28', '5G n1/n3/n7/n28/n77/n78'],
+          note: 'Global/EU Galaxy S25 models support eSIM; confirm dual-SIM concurrency limits with your carrier.'
+        },
+        {
+          brand: 'Samsung',
+          model: 'Galaxy S25 / S25+ / S25 Ultra',
+          region: 'United States',
+          esim: true,
+          esimOnly: false,
+          simLayout: 'Nano-SIM + eSIM',
+          bands: ['B2', 'B4', 'B5', 'B12', 'B66', 'B71', 'n2', 'n5', 'n25', 'n41', 'n66', 'n71', 'n77', 'n258', 'n260', 'n261'],
+          bandLabels: ['LTE B2/B4/B12/B66/B71', '5G n41/n71/n77', 'mmWave'],
+          note: 'Unlocked US Galaxy S25 models support eSIM and broad US/roaming bands.'
+        },
+        {
+          brand: 'Samsung',
+          model: 'Galaxy A55 / A56 5G',
+          region: 'South Asia / MENA',
+          esim: true,
+          esimOnly: false,
+          simLayout: 'Hybrid / Dual SIM + eSIM (SKU Dependent)',
+          bands: ['B1', 'B3', 'B5', 'B8', 'B28', 'B40', 'n1', 'n3', 'n28', 'n78'],
+          bandLabels: ['LTE B1/B3/B5/B8/B28/B40', '5G n1/n3/n28/n78'],
+          note: 'eSIM availability on Galaxy A-series depends on exact regional firmware and SKU.'
+        },
+        {
+          brand: 'Google',
+          model: 'Pixel 9 / 9 Pro / 9 Pro XL',
+          region: 'Global / EU',
+          esim: true,
+          esimOnly: false,
+          simLayout: 'Nano-SIM + eSIM (Dual eSIM)',
+          bands: ['B1', 'B3', 'B7', 'B8', 'B20', 'B28', 'n1', 'n3', 'n7', 'n28', 'n77', 'n78'],
+          bandLabels: ['LTE B1/B3/B7/B8/B20/B28', '5G n1/n3/n7/n28/n77/n78'],
+          note: 'Broad international LTE/5G band coverage and eSIM support on global Pixel 9 models.'
+        },
+        {
+          brand: 'Google',
+          model: 'Pixel 10 / 10 Pro / 10 Pro XL',
+          region: 'United States',
+          esim: true,
+          esimOnly: true,
+          simLayout: 'eSIM-Only (US)',
+          bands: ['B2', 'B4', 'B5', 'B12', 'B66', 'B71', 'n2', 'n5', 'n25', 'n41', 'n66', 'n71', 'n77', 'n258', 'n260', 'n261'],
+          bandLabels: ['LTE B2/B4/B12/B66/B71', '5G n41/n71/n77', 'mmWave'],
+          note: 'US Pixel 10 models ship as eSIM-only.'
+        },
+        {
+          brand: 'OnePlus',
+          model: 'OnePlus 13 / 13R',
+          region: 'Global / EU',
+          esim: true,
+          esimOnly: false,
+          simLayout: 'Dual Nano-SIM + eSIM (SKU Dependent)',
+          bands: ['B1', 'B3', 'B7', 'B8', 'B20', 'B28', 'n1', 'n3', 'n7', 'n28', 'n77', 'n78'],
+          bandLabels: ['LTE B1/B3/B7/B8/B20/B28', '5G n1/n3/n7/n28/n77/n78'],
+          note: 'Global/EU variants support eSIM; China-market OnePlus models typically omit eSIM.'
+        },
+        {
+          brand: 'Xiaomi',
+          model: 'Xiaomi 14 / 14T Pro / 15',
+          region: 'Global / EU',
+          esim: true,
+          esimOnly: false,
+          simLayout: 'Dual Nano-SIM + eSIM',
+          bands: ['B1', 'B3', 'B7', 'B8', 'B20', 'B28', 'n1', 'n3', 'n7', 'n28', 'n77', 'n78'],
+          bandLabels: ['LTE B1/B3/B7/B8/B20/B28', '5G n1/n3/n7/n28/n77/n78'],
+          note: 'Global/EU Xiaomi flagship/T models support eSIM; Mainland China variants generally do not.'
+        },
+        {
+          brand: 'Xiaomi',
+          model: 'Redmi Note Series (Select Regional)',
+          region: 'South Asia / MENA',
+          esim: false,
+          esimOnly: false,
+          simLayout: 'Dual Nano-SIM (No eSIM)',
+          bands: ['B1', 'B3', 'B5', 'B8', 'B40', 'n1', 'n3', 'n78'],
+          bandLabels: ['LTE B1/B3/B5/B8/B40', '5G n1/n3/n78'],
+          note: 'Most budget Redmi Note models rely on physical nano-SIM cards rather than eSIM.'
+        },
+        {
+          brand: 'Nothing',
+          model: 'Nothing Phone (2) / Phone (3)',
+          region: 'Global / EU',
+          esim: true,
+          esimOnly: false,
+          simLayout: 'Dual Nano-SIM + eSIM',
+          bands: ['B1', 'B3', 'B7', 'B8', 'B20', 'B28', 'n1', 'n3', 'n7', 'n28', 'n77', 'n78'],
+          bandLabels: ['LTE B1/B3/B7/B8/B20/B28', '5G n1/n3/n7/n28/n77/n78'],
+          note: 'Global/EU Nothing models support eSIM alongside dual physical SIM slots.'
+        }
+      ];
+
+      var DESTINATIONS = {
+        US: {
+          name: 'United States',
+          lte: ['B2', 'B4', 'B12', 'B66', 'B71'],
+          g5: ['n41', 'n71', 'n77'],
+          summary: 'Relies heavily on LTE B2/B4/B12/B66/B71 and 5G n41 / n71 / n77 (C-band).'
+        },
+        UK_EU: {
+          name: 'United Kingdom & EU',
+          lte: ['B1', 'B3', 'B7', 'B20'],
+          g5: ['n1', 'n3', 'n28', 'n78'],
+          summary: 'LTE B20 (800 MHz) is widely used for rural coverage alongside B1/B3/B7 and 5G n78/n28.'
+        },
+        JP: {
+          name: 'Japan',
+          lte: ['B1', 'B3', 'B8', 'B18', 'B19', 'B26'],
+          g5: ['n77', 'n78', 'n79'],
+          summary: 'Uses B1/B3/B8 plus 800 MHz B18/B19/B26 and 5G n77/n78/n79.'
+        },
+        UAE: {
+          name: 'United Arab Emirates',
+          lte: ['B1', 'B3', 'B7', 'B20'],
+          g5: ['n1', 'n3', 'n28', 'n78'],
+          summary: 'Commonly uses 4G B1/B3/B7/B20 and mid-band 5G n78/n28.'
+        },
+        PK: {
+          name: 'Pakistan',
+          lte: ['B1', 'B3', 'B8'],
+          g5: ['n78'],
+          summary: '4G LTE widely uses B1/B3/B8; 3.5 GHz (n78) is key for 5G deployments.'
+        },
+        IN: {
+          name: 'India',
+          lte: ['B1', 'B3', 'B5', 'B8', 'B40'],
+          g5: ['n28', 'n78'],
+          summary: 'Uses 4G B1/B3/B5/B8/B40 with 5G n78 and n28.'
+        },
+        AU: {
+          name: 'Australia',
+          lte: ['B1', 'B3', 'B7', 'B28'],
+          g5: ['n7', 'n28', 'n78'],
+          summary: 'LTE B28 (700 MHz APT) is important for coverage alongside B1/B3/B7 and 5G n78/n28.'
+        }
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+      var toastTimer = null;
+      var filteredList = DEVICES.slice();
+      var latestRoamReport = null;
+
+      function toast(msg) {
+        var el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      function copyText(text, label) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            toast((label || 'Copied') + ' to clipboard');
+          }).catch(function () { fallbackCopy(text, label); });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          toast((label || 'Copied') + ' to clipboard');
+        } catch (e) {
+          toast('Unable to copy automatically');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function initRoamingSelect() {
+        var sel = $('roam-device');
+        sel.innerHTML = DEVICES.map(function (d, idx) {
+          return '<option value="' + idx + '">' + escHtml(d.brand + ' ' + d.model + ' (' + d.region + ')') + '</option>';
+        }).join('');
+        syncCustomBandsFromDevice();
+      }
+
+      function syncCustomBandsFromDevice() {
+        var idx = Number($('roam-device').value) || 0;
+        var dev = DEVICES[idx] || DEVICES[0];
+        $('roam-custom-bands').value = dev.bands.join(', ');
+      }
+
+      function renderRoamingMatch() {
+        var destKey = $('roam-country').value;
+        var dest = DESTINATIONS[destKey] || DESTINATIONS.US;
+        var idx = Number($('roam-device').value) || 0;
+        var dev = DEVICES[idx] || DEVICES[0];
+
+        var rawBands = ($('roam-custom-bands').value || '').split(/[,\s]+/).map(function (s) {
+          return s.trim();
+        }).filter(Boolean);
+
+        var devSet = {};
+        rawBands.forEach(function (b) { devSet[b.toLowerCase()] = true; });
+
+        var allTarget = dest.lte.concat(dest.g5);
+        var matched = [];
+        var missing = [];
+
+        allTarget.forEach(function (b) {
+          if (devSet[b.toLowerCase()]) matched.push(b);
+          else missing.push(b);
+        });
+
+        var matchPct = allTarget.length ? Math.round((matched.length / allTarget.length) * 100) : 0;
+        var verdictClass = matchPct >= 70 ? 'yes' : (matchPct >= 40 ? 'warn' : 'no');
+        var verdictLabel = matchPct >= 70 ? 'Strong Band Match' : (matchPct >= 40 ? 'Partial Band Match' : 'Limited Band Match');
+
+        var chipsHtml = allTarget.map(function (b) {
+          var isHit = !!devSet[b.toLowerCase()];
+          return '<span class="band-chip ' + (isHit ? 'match' : 'miss') + '">' +
+            escHtml(b) + ' (' + (isHit ? 'Match' : 'Missing') + ')' +
+          '</span>';
+        }).join('');
+
+        $('roam-output').innerHTML =
+          '<div class="esim-card-top">' +
+            '<div>' +
+              '<strong style="font-family:var(--font-display);font-size:1rem;color:var(--heading)">' + escHtml(dev.brand + ' ' + dev.model + ' → ' + dest.name) + '</strong>' +
+              '<div class="esim-note" style="margin-top:.2rem">' + escHtml(dest.summary) + '</div>' +
+            '</div>' +
+            '<div class="esim-badges">' +
+              '<span class="esim-tag ' + verdictClass + '">' + escHtml(verdictLabel + ' · ' + matchPct + '%') + '</span>' +
+              '<span class="esim-tag ' + (dev.esim ? 'yes' : 'no') + '">' + (dev.esim ? 'eSIM Ready' : 'No eSIM') + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="esim-meta">' +
+            '<div><b>Matched Bands (' + matched.length + '/' + allTarget.length + '):</b> ' + escHtml(matched.join(', ') || 'None') + '</div>' +
+            '<div><b>Missing Key Bands:</b> ' + escHtml(missing.join(', ') || 'None') + '</div>' +
+          '</div>' +
+          '<div class="band-chip-row">' + chipsHtml + '</div>';
+
+        latestRoamReport = {
+          destination: dest.name,
+          device: dev.brand + ' ' + dev.model,
+          variantRegion: dev.region,
+          esimSupported: dev.esim,
+          simLayout: dev.simLayout,
+          bandMatchPercent: matchPct,
+          matchedBands: matched,
+          missingBands: missing
+        };
+      }
+
+      function renderDevices() {
+        var q = ($('esim-search').value || '').trim().toLowerCase();
+        var brand = $('esim-brand').value;
+        var region = $('esim-region').value;
+        var simFilter = $('esim-sim-filter').value;
+
+        filteredList = DEVICES.filter(function (d) {
+          if (brand !== 'all' && d.brand !== brand) return false;
+          if (region !== 'all' && d.region !== region) return false;
+          if (simFilter === 'esim-supported' && !d.esim) return false;
+          if (simFilter === 'esim-only' && !d.esimOnly) return false;
+          if (simFilter === 'dual-sim' && !(d.esim && d.simLayout.toLowerCase().indexOf('dual') !== -1)) return false;
+          if (simFilter === 'no-esim' && d.esim) return false;
+
+          if (q) {
+            var hay = (d.brand + ' ' + d.model + ' ' + d.region + ' ' + d.simLayout + ' ' + d.bandLabels.join(' ') + ' ' + d.note).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        var readyCount = 0;
+        var onlyCount = 0;
+        var noCount = 0;
+        filteredList.forEach(function (item) {
+          if (item.esim) readyCount++;
+          else noCount++;
+          if (item.esimOnly) onlyCount++;
+        });
+
+        $('esim-count').textContent = filteredList.length;
+        $('esim-ready-count').textContent = readyCount;
+        $('esim-only-count').textContent = onlyCount;
+        $('esim-no-count').textContent = noCount;
+
+        if (!filteredList.length) {
+          $('esim-results').innerHTML = '<div class="esim-result-card"><p class="esim-note" style="margin:0">No matching device variants found. Try clearing your search query or resetting filters.</p></div>';
+          return;
+        }
+
+        $('esim-results').innerHTML = filteredList.map(function (d) {
+          var esimBadge = d.esim
+            ? '<span class="esim-tag yes">eSIM Supported</span>'
+            : '<span class="esim-tag no">No eSIM</span>';
+          var trayBadge = d.esimOnly
+            ? '<span class="esim-tag warn">eSIM-Only</span>'
+            : '<span class="esim-tag">' + escHtml(d.simLayout) + '</span>';
+
+          var chips = d.bandLabels.map(function (b) {
+            return '<span class="band-chip">' + escHtml(b) + '</span>';
+          }).join('');
+
+          return (
+            '<article class="esim-result-card">' +
+              '<div class="esim-card-top">' +
+                '<h3 class="esim-card-title">' + escHtml(d.brand + ' ' + d.model) + '</h3>' +
+                '<div class="esim-badges">' +
+                  '<span class="esim-tag">' + escHtml(d.region) + '</span>' +
+                  esimBadge +
+                  trayBadge +
+                '</div>' +
+              '</div>' +
+              '<div class="esim-meta">' +
+                '<div><b>SIM Configuration:</b> ' + escHtml(d.simLayout) + '</div>' +
+                '<div><b>Variant Scope:</b> ' + escHtml(d.region) + '</div>' +
+              '</div>' +
+              '<div class="band-chip-row">' + chips + '</div>' +
+              '<p class="esim-note">' + escHtml(d.note) + '</p>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      ['esim-search', 'esim-brand', 'esim-region', 'esim-sim-filter'].forEach(function (id) {
+        $(id).addEventListener('input', renderDevices);
+        $(id).addEventListener('change', renderDevices);
+      });
+
+      $('esim-reset-filters').addEventListener('click', function () {
+        $('esim-search').value = '';
+        $('esim-brand').value = 'all';
+        $('esim-region').value = 'all';
+        $('esim-sim-filter').value = 'all';
+        renderDevices();
+        toast('Filters reset');
+      });
+
+      $('esim-copy-json').addEventListener('click', function () {
+        copyText(JSON.stringify(filteredList, null, 2), 'Filtered eSIM JSON');
+      });
+
+      $('esim-dl-json').addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify(filteredList, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'esim-compatibility-results.json';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        toast('Downloaded esim-compatibility-results.json');
+      });
+
+      $('roam-device').addEventListener('change', function () {
+        syncCustomBandsFromDevice();
+        renderRoamingMatch();
+      });
+
+      $('roam-country').addEventListener('change', renderRoamingMatch);
+      $('roam-custom-bands').addEventListener('input', renderRoamingMatch);
+
+      $('roam-copy-btn').addEventListener('click', function () {
+        if (!latestRoamReport) return;
+        copyText(JSON.stringify(latestRoamReport, null, 2), 'Roaming band match JSON');
+      });
+
+      if ($('side-vp')) {
+        $('side-vp').textContent = window.innerWidth + 'x' + window.innerHeight + ' (' + (window.devicePixelRatio || 1).toFixed(1) + 'x)';
+      }
+
+      renderDevices();
+      initRoamingSelect();
+      renderRoamingMatch();
+    })();
+
+    function toggleFaq(btn) {
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (i) {
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+  </script>
+</body>
+</html>
