@@ -34,6 +34,9 @@
     { name: "WhatsApp Chat Button Generator", icon: "💬", url: "/whatsapp-chat-button-generator", desc: "Create a click-to-chat link, floating button or popup widget plus a QR code." },
     { name: "WhatsApp Text Formatter", icon: "✍️", url: "/whatsapp-text-formatter", desc: "Bold, italic, strikethrough, lists, quotes and 20+ fancy fonts for WhatsApp." },
     { name: "WhatsApp Chat Viewer", icon: "📊", url: "/whatsapp-chat-viewer", desc: "Read and analyze a WhatsApp .txt export with stats, charts and search." },
+    { name: "eSIM Compatibility Checker", icon: "📲", url: "/esim-compatibility-checker", desc: "Check whether your phone supports eSIM and which carriers are compatible." },
+    { name: "Widevine L1 HDR Test", icon: "🎬", url: "/widevine-l1-hdr-test", desc: "Detect your DRM security level (L1/L2/L3) and HDR playback capability." },
+    { name: "FPS Stress Test", icon: "🎮", url: "/fps-stress-test", desc: "Measure real frame rate and performance under load in your browser." },
 
     { name: "Fix My Speaker", icon: "🔈", url: "/fix-my-speaker", desc: "Water eject and dust-clearing speaker cleaner." },
 
