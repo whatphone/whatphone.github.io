@@ -313,6 +313,23 @@ const Footer = (() => {
     }
   };
 
+  // ── Early Consent Re-apply (runs immediately on script load) ──
+  // Immediately re-apply saved consent on load (before footer renders)
+  const _earlyConsent = getConsent();
+  if (_earlyConsent) {
+    // Use gtag directly in case applyConsent is not yet wired
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        ad_storage: _earlyConsent.ads ? 'granted' : 'denied',
+        ad_user_data: _earlyConsent.ads ? 'granted' : 'denied',
+        ad_personalization: _earlyConsent.ads ? 'granted' : 'denied',
+        analytics_storage: _earlyConsent.analytics ? 'granted' : 'denied',
+      });
+    }
+    // Also dispatch the event early so other listeners can react
+    window.dispatchEvent(new CustomEvent('cookieConsentChange', { detail: _earlyConsent }));
+  }
+
   const injectCookieBanner = () => {
     if (document.getElementById('cookieBanner')) return;
     if (getConsent()) return; // already decided
@@ -590,7 +607,9 @@ const Footer = (() => {
     // Inject consent banner (with small delay so page settles)
     setTimeout(injectCookieBanner, 800);
 
-    // Re-apply previously saved consent on load
+    // Re-apply previously saved consent on load (safety net —
+    // the early block above already does this, but this covers
+    // the case where gtag became available after this script ran)
     const saved = getConsent();
     if (saved) applyConsent(saved);
   };
