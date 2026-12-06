@@ -1319,30 +1319,30 @@
 
     /* ── Lazy load ──────────────────────────────────────── */
     async function loadTACDB() {
-      if (tacDB) return tacDB;
-      if (dbLoading) throw new Error('Already loading');
-      dbLoading = true;
+  if (tacDB) return tacDB;
+  if (dbLoading) throw new Error('Already loading');
+  dbLoading = true;
 
-      let res;
-      try {
-        // Try relative first (works on GitHub Pages clean URLs)
-        res = await fetch('tac_full.csv', { cache: 'force-cache' });
-        if (!res.ok) res = await fetch('https://github.com/MoazEb/tac-database/blob/main/tac_full.csv', { cache: 'force-cache' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-      } catch (err) {
-        dbLoading = false;
-        throw new Error('Could not load /tac_full.csv — ' + err.message);
-      }
+  // Use the raw URL from GitHub
+  const CSV_URL = 'https://raw.githubusercontent.com/MoazEb/tac-database/main/tac_full.csv';
+  
+  let res;
+  try {
+    res = await fetch(CSV_URL, { cache: 'force-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+  } catch (err) {
+    dbLoading = false;
+    throw new Error('Could not load the TAC database from GitHub — ' + err.message);
+  }
 
-      const text = await res.text();
-      try {
-        tacDB = buildTACMap(text);
-      } finally {
-        dbLoading = false;
-      }
-      return tacDB;
-    }
-
+  const text = await res.text();
+  try {
+    tacDB = buildTACMap(text);
+  } finally {
+    dbLoading = false;
+  }
+  return tacDB;
+}
     /* ── Input formatting & counter ──────────────────────── */
     function updateCounter() {
       const digits = input.value.replace(/\D/g, '');
