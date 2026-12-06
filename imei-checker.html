@@ -1327,7 +1327,7 @@
       try {
         // Try relative first (works on GitHub Pages clean URLs)
         res = await fetch('tac_full.csv', { cache: 'force-cache' });
-        if (!res.ok) res = await fetch('/tac_full.csv', { cache: 'force-cache' });
+        if (!res.ok) res = await fetch('https://github.com/MoazEb/tac-database/blob/main/tac_full.csv', { cache: 'force-cache' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
       } catch (err) {
         dbLoading = false;
