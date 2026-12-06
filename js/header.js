@@ -40,6 +40,7 @@ const Header = (() => {
       esimCompatibility: 'eSIM Compatibility Checker',
       widevineL1Hdr: 'Widevine L1 HDR Test',
       fpsStressTest: 'FPS Stress Test',
+      imeiChecker: 'IMEI Checker',
       guides: 'Guides',
       detectCta: 'Detect My Phone',
       toggleLabel: 'Toggle navigation menu',
@@ -66,6 +67,7 @@ const Header = (() => {
       esimCompatibility: 'eSIM-Kompatibilitätsprüfung',
       widevineL1Hdr: 'Widevine L1 HDR-Test',
       fpsStressTest: 'FPS-Stresstest',
+      imeiChecker: 'IMEI-Prüfer',
       guides: 'Anleitungen',
       detectCta: 'Mein Handy erkennen',
       toggleLabel: 'Navigationsmenü umschalten',
@@ -92,6 +94,7 @@ const Header = (() => {
       esimCompatibility: 'Vérificateur de Compatibilité eSIM',
       widevineL1Hdr: 'Test Widevine L1 HDR',
       fpsStressTest: 'Test de Stress FPS',
+      imeiChecker: 'Vérificateur IMEI',
       guides: 'Guides',
       detectCta: 'Détecter mon téléphone',
       toggleLabel: 'Basculer le menu de navigation',
@@ -118,6 +121,7 @@ const Header = (() => {
       esimCompatibility: 'Verificador de Compatibilidad eSIM',
       widevineL1Hdr: 'Prueba Widevine L1 HDR',
       fpsStressTest: 'Prueba de Estrés FPS',
+      imeiChecker: 'Verificador de IMEI',
       guides: 'Guías',
       detectCta: 'Detectar mi teléfono',
       toggleLabel: 'Alternar menú de navegación',
@@ -144,6 +148,7 @@ const Header = (() => {
       esimCompatibility: 'Verifica Compatibilità eSIM',
       widevineL1Hdr: 'Test Widevine L1 HDR',
       fpsStressTest: 'Test di Stress FPS',
+      imeiChecker: 'Verifica IMEI',
       guides: 'Guide',
       detectCta: 'Rileva il mio telefono',
       toggleLabel: 'Attiva/disattiva menu di navigazione',
@@ -298,6 +303,7 @@ const Header = (() => {
                 <li><a href="/esim-compatibility-checker" class="dropdown-link" role="menuitem">${t('esimCompatibility')}</a></li>
                 <li><a href="/widevine-l1-hdr-test" class="dropdown-link" role="menuitem">${t('widevineL1Hdr')}</a></li>
                 <li><a href="/fps-stress-test" class="dropdown-link" role="menuitem">${t('fpsStressTest')}</a></li>
+                <li><a href="${langPrefix}/imei-checker" class="dropdown-link" role="menuitem">${t('imeiChecker')}</a></li>
               </ul>
             </li>
             
