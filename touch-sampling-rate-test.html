@@ -82,6 +82,26 @@
         </div>
       </aside>
     </main>
+
+     <!-- NEW SECTION 2: Image + Text (text left, image right) -->
+  <section class="section-img-text reverse" aria-labelledby="imgText2Title">
+    <div class="img-col">
+      <img src="/images/browser-touch-pipeline.webp" alt="Diagram of browser touch pipeline from digitizer through OS filter to pointer events and coalesced samples" width="640" height="420" loading="lazy" />
+      <p class="img-caption">Figure: where samples can be merged before reaching your browser</p>
+    </div>
+    <div class="text-col">
+      <h2 id="imgText2Title">Why the browser reading may differ from the spec</h2>
+      <p>Between the touch controller and your page there are several layers: the OS input stack, the compositor, and the browser's event system. Any of them can batch or align touch samples to display frames.</p>
+      <p>That's why a phone rated 240 Hz might show 120–180 Hz in a browser. When coalesced events are available the test recovers individual samples; otherwise it can only see frame-aligned pointer events.</p>
+      <ul>
+        <li>Use a Chromium-based browser for the closest reading.</li>
+        <li>Swipe faster and longer to collect more intervals.</li>
+        <li>Compare best-of-session across several runs, not a single swipe.</li>
+        <li>Treat results as <em>what web apps receive</em>, not a lab measurement.</li>
+      </ul>
+    </div>
+  </section>
+    
     <article class="content-wrap">
       <h2>How to use the touch sampling rate test</h2>
       <ol>
@@ -135,26 +155,7 @@
         <li><strong>360 Hz+:</strong> ~2.8 ms — esports-class panels.</li>
       </ul>
     </div>
-  </section>
-
-  <!-- NEW SECTION 2: Image + Text (text left, image right) -->
-  <section class="section-img-text reverse" aria-labelledby="imgText2Title">
-    <div class="img-col">
-      <img src="/images/browser-touch-pipeline.png" alt="Diagram of browser touch pipeline from digitizer through OS filter to pointer events and coalesced samples" width="640" height="420" loading="lazy" />
-      <p class="img-caption">Figure: where samples can be merged before reaching your browser</p>
-    </div>
-    <div class="text-col">
-      <h2 id="imgText2Title">Why the browser reading may differ from the spec</h2>
-      <p>Between the touch controller and your page there are several layers: the OS input stack, the compositor, and the browser's event system. Any of them can batch or align touch samples to display frames.</p>
-      <p>That's why a phone rated 240 Hz might show 120–180 Hz in a browser. When coalesced events are available the test recovers individual samples; otherwise it can only see frame-aligned pointer events.</p>
-      <ul>
-        <li>Use a Chromium-based browser for the closest reading.</li>
-        <li>Swipe faster and longer to collect more intervals.</li>
-        <li>Compare best-of-session across several runs, not a single swipe.</li>
-        <li>Treat results as <em>what web apps receive</em>, not a lab measurement.</li>
-      </ul>
-    </div>
-  </section>
+  </section> 
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer id="site-footer" role="contentinfo"></footer>
