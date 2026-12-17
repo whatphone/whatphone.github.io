@@ -2,7 +2,7 @@
  * WhatPhone — sidebar.js
  * Fixed dynamic sidebar for WhatPhone device testing tools.
  * Theme: Warm Light / Soft Aurora (matches style.css)
- * Includes: tool links from header.js
+ * Includes: tool links from header.js + WhatsApp share button
  */
 
 (function () {
@@ -48,6 +48,40 @@
 
   // ── 2. Inject CSS (warm light aurora, matched to WhatPhone style.css) ──
   const cssStyles = `
+    /* ── Floating WhatsApp share button (above sidebar trigger) ── */
+    .wp-whatsapp-share {
+      position: fixed;
+      bottom: 94px;
+      right: 24px;
+      z-index: 9999;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #25d366 0%, #1ebe5d 100%);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: none;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.32), 0 2px 6px rgba(37,211,102,0.2);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .wp-whatsapp-share:hover {
+      transform: scale(1.08) translateY(-2px);
+      background: linear-gradient(135deg, #1ebe5d 0%, #169c49 100%);
+      box-shadow: 0 14px 34px rgba(37,211,102,0.42), 0 4px 10px rgba(37,211,102,0.28);
+    }
+    .wp-whatsapp-share:active {
+      transform: scale(0.95);
+    }
+    .wp-whatsapp-share svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
     /* ── Floating trigger button ───────────────────────── */
     .wp-tools-trigger {
       position: fixed;
@@ -308,6 +342,8 @@
     /* ── Mobile adjustments ────────────────────────────── */
     @media (max-width: 480px) {
       .wp-tools-sidebar { width: 100vw; right: -100vw; }
+      .wp-whatsapp-share { bottom: 80px; right: 18px; width: 54px; height: 54px; }
+      .wp-whatsapp-share svg { width: 25px; height: 25px; }
       .wp-tools-trigger { bottom: 18px; right: 18px; width: 54px; height: 54px; font-size: 1.35rem; }
       .wp-sb-header { padding: 16px 18px; }
       .wp-sb-body { padding: 12px 12px 20px; }
@@ -320,6 +356,7 @@
       .wp-tools-overlay,
       .wp-sb-item,
       .wp-sb-item-icon,
+      .wp-whatsapp-share,
       .wp-tools-trigger,
       .wp-sb-close {
         transition-duration: 0.01ms !important;
@@ -344,6 +381,16 @@
   // ── 4. Render structure ──
   rootContainer.innerHTML = `
     <div class="wp-tools-overlay" id="wpToolsOverlay"></div>
+    <a class="wp-whatsapp-share" id="wpWhatsAppShare"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer"
+       title="Share on WhatsApp"
+       aria-label="Share this page on WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.53L3 29l6.67-1.72A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.06 0-4.08-.55-5.85-1.6l-.42-.25-3.96 1.02 1.06-3.86-.27-.44A10.74 10.74 0 0 1 5.2 16C5.2 10.05 10.05 5.2 16 5.2S26.8 10.05 26.8 16 21.95 26.8 16 26.8zm5.92-8.05c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.79-1.02-2.45-.27-.64-.54-.56-.74-.57h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.12-1.14 2.72 0 1.61 1.17 3.16 1.33 3.38.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38z"/>
+      </svg>
+    </a>
     <button class="wp-tools-trigger" id="wpToolsTrigger"
             title="Open device test tools"
             aria-label="Toggle WhatPhone tools sidebar"
@@ -366,13 +413,27 @@
   `;
 
   // ── 5. Cache elements ──
-  const sidebar   = document.getElementById("wpToolsSidebar");
-  const trigger   = document.getElementById("wpToolsTrigger");
-  const overlay   = document.getElementById("wpToolsOverlay");
-  const closeBtn  = document.getElementById("wpToolsClose");
-  const body      = document.getElementById("wpToolsBody");
+  const sidebar        = document.getElementById("wpToolsSidebar");
+  const trigger        = document.getElementById("wpToolsTrigger");
+  const whatsappShare  = document.getElementById("wpWhatsAppShare");
+  const overlay        = document.getElementById("wpToolsOverlay");
+  const closeBtn       = document.getElementById("wpToolsClose");
+  const body           = document.getElementById("wpToolsBody");
 
-  // ── 6. Build the tool list with categories ──
+  // ── 6. Configure WhatsApp share link dynamically ──
+  function updateWhatsAppShareUrl() {
+    const pageTitle = document.title ? document.title.trim() : "WhatPhone";
+    const pageUrl = window.location.href;
+    const shareText = `${pageTitle} — ${pageUrl}`;
+    whatsappShare.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+  }
+
+  updateWhatsAppShareUrl();
+  whatsappShare.addEventListener("click", updateWhatsAppShareUrl);
+  window.addEventListener("popstate", updateWhatsAppShareUrl);
+  window.addEventListener("hashchange", updateWhatsAppShareUrl);
+
+  // ── 7. Build the tool list with categories ──
   // First 8 items are hardware tests; the rest are WhatPhone pages.
   // (Battery Test is now #5 in the hardware list.)
   const categories = [
@@ -404,7 +465,7 @@
     });
   });
 
-  // ── 7. Open / close / toggle handlers ──
+  // ── 8. Open / close / toggle handlers ──
   function openSidebar() {
     sidebar.classList.add("open");
     trigger.classList.add("active");
