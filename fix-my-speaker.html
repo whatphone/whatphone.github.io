@@ -145,6 +145,15 @@
 var ac=null,osc=null,gain=null,pan=null,an=null,sched=null,ui=null,raf=0,running=false,endT=0,startT=0,nextT=0,opts=null,lv=1,wl=null,mode='water',lastMode='water';
 var MODES={water:{d:'Pulsed 165 Hz sine wave. The membrane moves in quick bursts, which helps water droplets break loose from the grille.',dur:30},dust:{d:'Slow sweep between 200 Hz and 1,500 Hz. The membrane passes through many resonances to shake dust and lint off the mesh.',dur:60}};
 var cv=$('wv'),g=cv.getContext('2d'),dpr=Math.max(1,window.devicePixelRatio||1);
+
+function scrollToStart(){
+  var go=$('goBtn');
+  if(!go)return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  go.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  try{go.focus({preventScroll:true});}catch(e){}
+}
+
 function sz(){var w=cv.clientWidth,h=cv.clientHeight;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);g.setTransform(dpr,0,0,dpr,0,0);idle();}
 function idle(){var w=cv.clientWidth,h=cv.clientHeight;g.clearRect(0,0,w,h);g.strokeStyle='rgba(128,128,128,.4)';g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();}
 function draw(){if(!running||!an)return;var w=cv.clientWidth,h=cv.clientHeight,b=new Uint8Array(an.fftSize);an.getByteTimeDomainData(b);g.clearRect(0,0,w,h);g.strokeStyle='#ff6b4a';g.lineWidth=2;g.beginPath();for(var i=0;i<b.length;i+=2){var x=i/b.length*w,y=b[i]/255*h;if(i)g.lineTo(x,y);else g.moveTo(x,y);}g.stroke();raf=requestAnimationFrame(draw);}
@@ -177,7 +186,17 @@ function stop(silent){
  osc=null;if(wl){try{wl.release();}catch(e){}wl=null;}
  $('goBtn').disabled=false;$('pg').style.width='0';$('left').textContent='0 s';$('stat').textContent=silent?'Ready':'Finished — wipe the grille, then run the speaker test';idle();
 }
-Array.prototype.forEach.call(document.querySelectorAll('#modes button'),function(b){b.addEventListener('click',function(){mode=b.dataset.m;Array.prototype.forEach.call(document.querySelectorAll('#modes button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});$('modeDesc').textContent=MODES[mode].d;$('dur').value=String(MODES[mode].dur);});});
+Array.prototype.forEach.call(document.querySelectorAll('#modes button'),function(b){
+  b.addEventListener('click',function(){
+    mode=b.dataset.m;
+    Array.prototype.forEach.call(document.querySelectorAll('#modes button'),function(x){
+      x.setAttribute('aria-pressed',x===b?'true':'false');
+    });
+    $('modeDesc').textContent=MODES[mode].d;
+    $('dur').value=String(MODES[mode].dur);
+    scrollToStart();
+  });
+});
 $('lvl').addEventListener('input',function(){$('lvlV').textContent=this.value;lv=this.value/100;if(running&&opts&&!opts.pulse&&opts.ui){gain.gain.setTargetAtTime(lv,ac.currentTime,0.05);}});
 $('goBtn').onclick=function(){var d=+$('dur').value,p=+$('chan').value,l=$('lvl').value/100;
  if(mode==='water')run({freq:165,pulse:[0.5,0.25],dur:d,pan:p,level:l,ui:true,label:'Water eject running — 165 Hz pulses'});
@@ -189,6 +208,6 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(b){b
 Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(b){b.addEventListener('click',function(){run({freq:+b.dataset.f,dur:2,pan:0,level:0.35,ui:false});showToast('Playing '+b.textContent);});});
 window.addEventListener('resize',sz);window.addEventListener('pagehide',function(){stop(true);});sz();
 })();
-  </script>
+</script>
 </body>
 </html>
