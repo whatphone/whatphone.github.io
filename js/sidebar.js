@@ -12,7 +12,7 @@
     { name: "Camera Test",       icon: "📷", url: "/camera-test",       desc: "Test your device's front and rear camera." },
     { name: "Mic Test",          icon: "🎤", url: "/mic-test",          desc: "Check your microphone input and volume." },
     { name: "Touchscreen Test",  icon: "👆", url: "/touchscreen-test",  desc: "Multi-touch accuracy and gesture testing." },
-    { name: "Speaker Test",      icon: "🔊", url: "/speaker-test",      desc: "Test audio output, stereo and left/right channels." },
+    { name: "Speaker Cleaner",      icon: "🔊", url: "/fix-my-speaker",      desc: "Test audio output, stereo and left/right channels." },
     { name: "Battery Test",      icon: "🔋", url: "/battery-test",      desc: "Check battery level, drain rate, and health." },
     { name: "Vibration Test",    icon: "📳", url: "/vibration-test",    desc: "Check haptic feedback and vibration motor." },
     { name: "WiFi Speed Test",   icon: "📶", url: "/wifi-speed-test",   desc: "Measure bandwidth, latency and connection quality." },
